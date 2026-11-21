@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#071325"><title>地球、太阳与月亮｜粥粥的宇宙探险队</title>
+<style>
+:root{color-scheme:dark;--bg:#08152a;--panel:#0f2440;--text:#edf8ff;--muted:#b0c9e0;--edge:#355372;--accent:#f7c96e}*{box-sizing:border-box}body{margin:0;background:linear-gradient(125deg,#0b203b,#061021 76%);font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;color:var(--text)}button,a{font:inherit}a{color:inherit;text-decoration:none}.topbar{height:auto;min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 23px;border-bottom:1px solid #48618366;background:#071326}.brand{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:900}.brand .logo{font-size:24px}.links{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.links a{border:1px solid #405b77;border-radius:12px;font-size:13px;padding:10px 12px;background:#102a48}.links a:hover{background:#214667}.main{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:0;min-height:calc(100dvh - 68px)}.left{position:relative;min-width:0;background:radial-gradient(ellipse at 40% 50%,#142948,#070e20 75%);overflow:hidden;min-height:640px}.stage{position:absolute;inset:0;touch-action:none}.stage canvas{display:block;width:100%;height:100%;touch-action:none}.stage-top{position:absolute;top:17px;left:18px;right:18px;display:flex;gap:8px;justify-content:space-between;align-items:start;pointer-events:none}.stage-top>*{pointer-events:auto}.mode{padding:10px 12px;background:#081a35c9;border:1px solid #7597bb77;backdrop-filter:blur(10px);border-radius:12px;font-size:13px;color:#c8e8fd;line-height:1.55;max-width:390px}.mode strong{color:#fff;font-size:15px}.stage-bottom{position:absolute;bottom:18px;left:18px;right:18px;display:flex;gap:8px;flex-wrap:wrap}.stage-bottom button{border:1px solid #507493;background:#112d4bec;border-radius:13px;color:#eaf6ff;min-height:40px;padding:9px 12px;font-size:13px;cursor:pointer;touch-action:manipulation}.stage-bottom button.active{background:#30699e;border-color:#91dcff}.stage-loading{position:absolute;inset:0;background:#08152a;display:flex;justify-content:center;align-items:center;text-align:center;padding:30px;z-index:3;font-size:16px;color:#b4e9ff;line-height:1.7}.stage-loading.error{color:#ffbdad}.panel{background:linear-gradient(150deg,#102845,#0a1c33);border-left:1px solid #4c779854;padding:17px 18px 35px;overflow-y:auto;max-height:calc(100dvh - 68px)}h1{font-size:23px;margin:4px 0 7px;line-height:1.3;letter-spacing:-.02em}.subtitle{font-size:13px;color:var(--muted);line-height:1.65;margin:0 0 15px}.section{background:#07182c9e;border:1px solid #42658b89;border-radius:18px;padding:16px;margin:13px 0}.section-title{font-size:15px;font-weight:850;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.section-title small{color:#b9cadf;font-weight:500;font-size:12px}.months{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.month{border:1px solid #41617d;border-radius:9px;padding:9px 1px;font-size:13px;color:#bdd9ef;background:#12314e;cursor:pointer}.month.active{background:#e6bd64;color:#112038;border-color:#ffe8b7;font-weight:900}.quick{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}.quick button{border:1px solid #4b749b;border-radius:9px;background:#153555;color:#dbedff;padding:7px 9px;font-size:12px;cursor:pointer}.quick button.active{background:#1d5c85;border-color:#88dafa}.clock-wrap{display:flex;gap:16px;align-items:center}.clock{flex:none;width:194px;height:194px;position:relative;border-radius:50%;border:9px solid #d9b36e;background:radial-gradient(circle at 45% 35%,#f7f2d8,#d8decc);box-shadow:0 8px 25px #0007,inset 0 0 0 3px #889b9a;touch-action:none;cursor:grab;user-select:none}.clock:active{cursor:grabbing}.clock-n{position:absolute;left:50%;top:50%;font-size:15px;font-weight:900;color:#203c53;transform:translate(-50%,-50%);pointer-events:none}.tick{position:absolute;width:2px;height:7px;background:#405767;left:calc(50% - 1px);top:7px;transform-origin:1px 82px;opacity:.55;pointer-events:none}.hand{position:absolute;left:50%;bottom:50%;transform-origin:center bottom;border-radius:99px;pointer-events:none}.hour-hand{width:7px;height:54px;background:#193a54;margin-left:-3.5px;box-shadow:1px 1px 2px #0005}.minute-hand{width:3px;height:70px;background:#dd8154;margin-left:-1.5px}.center-dot{position:absolute;left:50%;top:50%;width:12px;height:12px;background:#e9a05c;border:3px solid #173956;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}.time-details{flex:1;min-width:112px}.time-label{color:#9dbbd8;font-size:12px;margin-bottom:6px}.time-display{font-size:32px;font-weight:950;line-height:1.3;font-variant-numeric:tabular-nums;color:#ffe0a5}.am-pm{display:flex;gap:6px;margin-top:10px}.am-pm button{padding:10px 12px;border:1px solid #4a7592;border-radius:10px;background:#143450;color:#bce2ff;font-size:13px;font-weight:800;cursor:pointer;flex:1}.am-pm button.active{background:#ffcf7e;color:#14243a;border-color:#ffcf7e}.small{color:#9bbdd5;font-size:11px;line-height:1.6}.play{display:flex;gap:9px;margin-top:12px}.play button{border:1px solid #648aae;border-radius:12px;background:#1b4f79;color:#fff;padding:10px 13px;font-size:13px;font-weight:800;cursor:pointer;flex:1}.play button.primary{background:#ffc970;color:#142139;border-color:#ffd592}.results{display:grid;grid-template-columns:1fr 1fr;gap:9px}.result{background:#102e4b;border:1px solid #4063897d;padding:12px;border-radius:12px}.result .label{font-size:11px;color:#a9c6de}.result .value{font-size:16px;font-weight:850;margin-top:5px;color:#fff}.result.good .value{color:#ffdb8a}.note{font-size:12px;line-height:1.72;color:#bed7eb;margin:10px 0 0}.challenge{border:1px solid #637d98;background:#152c47;border-radius:14px;padding:13px 14px;font-size:13px;line-height:1.75;color:#d4e9f8;margin-top:12px}.challenge b{color:#ffe9ab}.tiny{font-size:11px;color:#839fb7;line-height:1.7;margin-top:15px}.pill{display:inline-block;border-radius:999px;background:#173e61;padding:5px 9px;font-size:11px;color:#cce9ff}.hidden{display:none}.moon-label{font-size:11px;color:#b6cede}
+@media(max-width:1050px){.main{display:flex;flex-direction:column}.left{height:min(62dvh,570px);min-height:360px;flex:none}.panel{max-height:none;border-left:0;border-top:1px solid #45627d}.panel-content{max-width:850px;margin:auto}.section{margin:14px 0}.clock-wrap{justify-content:flex-start}.mode{font-size:12px}.stage-bottom{bottom:13px}}
+@media(max-width:480px){.topbar{padding:11px 12px}.brand{font-size:13px}.links a{padding:8px;font-size:11px}.left{height:53dvh;min-height:340px}.stage-top{top:11px;left:10px;right:10px}.stage-bottom{left:9px;right:9px}.stage-bottom button{padding:8px 9px;font-size:11px}.panel{padding:13px}.clock{width:168px;height:168px;border-width:7px}.tick{transform-origin:1px 72px}.hour-hand{height:47px}.minute-hand{height:60px}.clock-wrap{gap:12px}.time-display{font-size:29px}.time-details{min-width:96px}.month{font-size:12px;padding:8px 0}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style><style>html,body,button,a,input,select{touch-action:manipulation}canvas,.scene-wrap,.scene{touch-action:none}</style></head>
+<body>
+<header class="topbar"><div class="brand"><span class="logo">🌍</span><span>地球 · 太阳 · 月亮</span></div><nav class="links"><a href="./index.html">🏠 实验主页</a><a href="./solar-system.html">🪐 太阳系</a></nav></header>
+<main class="main">
+<div class="left" id="sceneContainer"><div class="stage" id="stage" aria-label="可旋转的地球、太阳与月球三维场景"></div><div id="loading" class="stage-loading">🚀 正在准备地球、太阳和月亮……</div>
+<div class="stage-top"><div class="mode"><strong id="sceneTitle">🌍 地日月实验室</strong><div id="sceneSub">手指拖动旋转 · 两指缩放 · 点击按钮切换视角</div></div><span class="pill">3D 教学模型</span></div>
+<div class="stage-bottom"><button data-view="all" class="active">☀️ 看日地月</button><button data-view="earth">🌍 放大地球</button><button data-view="foshan">📍 跟着佛山</button><button id="resetView">↺ 重置视角</button></div>
+</div>
+<aside class="panel"><div class="panel-content"><h1>🕰️ 拨钟表，看地球的白天和黑夜</h1><p class="subtitle">选一个月份，再拨动时钟。看看太阳照到哪里，佛山什么时候天亮、什么时候天黑。</p>
+<section class="section"><div class="section-title">📅 选月份 <small id="dateLabel">2026 年 6 月 21 日</small></div><div class="months" id="months"></div><div class="quick"><button data-jump="3">🌱 春分附近</button><button data-jump="6" class="active">☀️ 夏至附近</button><button data-jump="9">🍁 秋分附近</button><button data-jump="12">❄️ 冬至附近</button></div><p class="small" style="margin:8px 0 0">每月默认选21日；春分选20日、秋分选22日。季节以北半球为例。</p></section>
+<section class="section"><div class="section-title">🕰️ 小小钟表 <small>北京时间 · 可直接拨动</small></div><div class="clock-wrap"><div id="clock" class="clock" role="slider" tabindex="0" aria-label="拨动时针选择时间" aria-valuemin="0" aria-valuemax="1439" aria-valuenow="720"><div id="clockTicks"></div><div id="clockNums"></div><div class="hand hour-hand" id="hourHand"></div><div class="hand minute-hand" id="minuteHand"></div><div class="center-dot"></div></div><div class="time-details"><div class="time-label">现在是</div><div class="time-display" id="timeText">12:00</div><div class="small" id="timePeriod">下午 · 北京时间</div><div class="am-pm"><button id="morning" type="button">上午</button><button id="afternoon" type="button" class="active">下午</button></div></div></div><div class="play"><button class="primary" id="playDay">▶ 看一天怎样过去</button><button id="stopDay">⏸ 暂停</button></div><p class="small" style="margin:8px 0 0">在表盘上点数字或拖动指针，可选择时间，精度为15分钟；动画会循环展示一天。</p></section>
+<section class="section"><div class="section-title">🔎 观察结果 <small id="seasonTag">北半球 · 夏天</small></div><div class="results"><div class="result good"><div class="label">📍 佛山现在</div><div class="value" id="dayStatus">☀️ 白天</div></div><div class="result"><div class="label">☀️ 太阳照到的纬度</div><div class="value" id="declination">北纬 23.4°</div></div><div class="result"><div class="label">🕐 佛山这天的白昼</div><div class="value" id="dayLength">约 13.5 小时</div></div><div class="result"><div class="label">🌙 月球正在</div><div class="value" id="moonState">绕地球运行</div></div></div><p class="note" id="story">地球像陀螺一样转呀转，太阳照到的一面是白天，背着太阳的一面是黑夜。</p><div class="challenge"><b>🎯 粥粥的小任务：</b><span id="challenge">把时间转到晚上8点，看佛山会不会变黑？</span></div></section>
+<p class="tiny">科学说明：地轴倾斜约23.4°，它在地球公转时保持近似固定的空间方向；这才是北半球季节变化的主要原因。太阳与地球的大小、距离及月球轨道比例已放大调整。公转、月球位置、太阳高度和日出日落均为近似教学计算；阴影来自场景光照，不提供精确天文预报。佛山取约北纬23.0°、东经113.1°；日期按2026年演示。</p>
+</div></aside></main>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js"></script>
+<script>
+(function(){'use strict';
+const $=id=>document.getElementById(id),T=window.THREE;
+if(!T){$('loading').classList.add('error');$('loading').innerHTML='⚠️ 三维引擎未加载。请检查网络，然后在 iPad Safari 刷新页面。';return}
+const rad=Math.PI/180, latitude=23.02, longitude=113.12, obliquity=23.44*rad, DAYS=365.2422;
+let month=6,day=21,minutes=720,playing=false,playMinuteFloat=720,view='all',yaw=.48,pitch=.3,zoom=1,rafLast=0;
+const stage=$('stage'),clock=$('clock'),buttonMonths=$('months');
+const timeToString=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+function deg(x){return x/rad}function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
+function dayNumber(){return Math.round((Date.UTC(2026,month-1,day)-Date.UTC(2026,0,1))/86400000)+1}
+const monthNames=['一','二','三','四','五','六','七','八','九','十','十一','十二'];
+let scene,camera,renderer,earthGroup,earth,clouds,moon,sun,axisLine,moonLine,orbitLine,moonPivot,starfield,axisQ,axisDir;
+try{
+scene=new T.Scene();scene.background=new T.Color('#071024');
+const w=stage.clientWidth||900,h=stage.clientHeight||600;
+camera=new T.PerspectiveCamera(43,w/h,.05,500);
+renderer=new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.8));renderer.setSize(w,h);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;stage.appendChild(renderer.domElement);
+scene.add(new T.AmbientLight(0x385a83,.24));const sunlight=new T.PointLight(0xfff8df,105,0,2);sunlight.position.set(0,0,0);scene.add(sunlight);
+const sunTex=sunTexture();sun=new T.Mesh(new T.SphereGeometry(.88,48,36),new T.MeshBasicMaterial({map:sunTex,color:0xffdb83}));scene.add(sun);
+let halo=new T.Sprite(new T.SpriteMaterial({map:glowTexture(),color:0xffb743,transparent:true,blending:T.AdditiveBlending,depthWrite:false}));halo.scale.set(4.6,4.6,1);sun.add(halo);
+const starPoints=[];for(let i=0;i<850;i++){let u=Math.random()*Math.PI*2,z=Math.random()*2-1,r=Math.sqrt(1-z*z),d=70+Math.random()*120;starPoints.push(Math.cos(u)*r*d,z*d,Math.sin(u)*r*d)}const starsGeo=new T.BufferGeometry();starsGeo.setAttribute('position',new T.Float32BufferAttribute(starPoints,3));starfield=new T.Points(starsGeo,new T.PointsMaterial({color:0xd1e8ff,size:.25}));scene.add(starfield);
+const orbitPts=[];for(let i=0;i<=240;i++){let a=i/240*Math.PI*2;orbitPts.push(new T.Vector3(6.25*Math.cos(a),0,6.25*Math.sin(a)))}orbitLine=new T.Line(new T.BufferGeometry().setFromPoints(orbitPts),new T.LineBasicMaterial({color:0x587a9b,transparent:true,opacity:.57}));scene.add(orbitLine);
+axisDir=new T.Vector3(Math.sin(obliquity),Math.cos(obliquity),0).normalize();axisQ=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),axisDir);
+earthGroup=new T.Group();scene.add(earthGroup);earthGroup.quaternion.copy(axisQ);
+earth=new T.Mesh(new T.SphereGeometry(1.05,64,48),new T.MeshPhongMaterial({map:earthTexture(),shininess:11,specular:0x173a60}));earthGroup.add(earth);
+clouds=new T.Mesh(new T.SphereGeometry(1.061,60,44),new T.MeshPhongMaterial({map:cloudTexture(),transparent:true,opacity:.34,depthWrite:false,shininess:0}));earthGroup.add(clouds);
+const poleMat=new T.LineBasicMaterial({color:0x8ce5ff,transparent:true,opacity:.88});axisLine=new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(0,-1.7,0),new T.Vector3(0,1.7,0)]),poleMat);earthGroup.add(axisLine);
+const fo=latLonVector(latitude,longitude,1.075);const pin=new T.Mesh(new T.SphereGeometry(.055,14,12),new T.MeshBasicMaterial({color:0xffe281}));pin.position.copy(fo);earth.add(pin);const pinRing=new T.Mesh(new T.RingGeometry(.074,.091,28),new T.MeshBasicMaterial({color:0xffefb0,side:T.DoubleSide,transparent:true,opacity:.9}));pinRing.position.copy(fo.clone().multiplyScalar(1.015));pinRing.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),fo.clone().normalize());earth.add(pinRing);
+moon=new T.Mesh(new T.SphereGeometry(.285,40,28),new T.MeshPhongMaterial({map:moonTexture(),shininess:0}));scene.add(moon);
+const mpts=[];for(let i=0;i<=140;i++){let a=i/140*Math.PI*2;mpts.push(new T.Vector3(2.08*Math.cos(a),.12*Math.sin(a),2.08*Math.sin(a)))}moonLine=new T.Line(new T.BufferGeometry().setFromPoints(mpts),new T.LineBasicMaterial({color:0x9ebad5,transparent:true,opacity:.6}));scene.add(moonLine);
+$('loading').style.display='none';
+}catch(e){console.error(e);$('loading').classList.add('error');$('loading').textContent='⚠️ 当前设备无法启动三维画面，请尝试使用 Safari 并关闭低电量模式。';return}
+function canvasTexture(draw,w=1024,h=512){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');draw(x,w,h);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t}
+function glowTexture(){return canvasTexture((x,w,h)=>{let g=x.createRadialGradient(w/2,h/2,3,w/2,h/2,w*.49);g.addColorStop(0,'rgba(255,234,170,.9)');g.addColorStop(.22,'rgba(255,184,62,.43)');g.addColorStop(1,'rgba(255,130,20,0)');x.fillStyle=g;x.fillRect(0,0,w,h)},128,128)}
+function sunTexture(){return canvasTexture((x,w,h)=>{x.fillStyle='#ffcc56';x.fillRect(0,0,w,h);for(let i=0;i<180;i++){x.fillStyle=i%2?'#f69a3b7b':'#fff59b79';let px=Math.random()*w,py=Math.random()*h;x.beginPath();x.ellipse(px,py,10+Math.random()*100,2+Math.random()*15,Math.random(),0,Math.PI*2);x.fill()}},512,256)}
+function earthTexture(){return canvasTexture((ctx,w,h)=>{const grad=ctx.createLinearGradient(0,0,0,h);grad.addColorStop(0,'#155fa5');grad.addColorStop(.45,'#135a9a');grad.addColorStop(1,'#174c91');ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);
+const regions=[
+[[-168,70],[-132,72],[-114,61],[-94,50],[-81,26],[-98,15],[-109,29],[-119,34],[-131,48],[-155,58]],
+[[-80,12],[-69,10],[-50,-2],[-38,-10],[-45,-23],[-55,-37],[-70,-55],[-75,-30],[-80,-4]],
+[[-12,72],[30,70],[48,61],[80,60],[105,53],[131,55],[166,61],[177,47],[149,33],[130,26],[120,8],[106,-8],[97,5],[75,8],[61,21],[44,13],[38,30],[30,40],[13,47],[-6,42],[-12,58]],
+[[-17,34],[12,36],[35,31],[43,12],[32,-10],[20,-35],[11,-35],[-1,-22],[-16,7]],
+[[113,-11],[134,-11],[154,-24],[149,-38],[122,-37],[112,-24]],
+[[-54,83],[-35,79],[-40,59],[-60,59]],
+[[44,-13],[50,-17],[48,-25],[44,-25]]];
+for(const poly of regions){ctx.beginPath();poly.forEach(([lo,la],i)=>{let x=(lo+180)/360*w,y=(90-la)/180*h;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.closePath();ctx.fillStyle='#5ca679';ctx.fill();ctx.strokeStyle='#8ec59f';ctx.lineWidth=3;ctx.stroke()}
+ctx.fillStyle='#e8f7e9';ctx.fillRect(0,0,w,24);ctx.fillRect(0,h-26,w,26);
+// Latitude guides make the rotation and tilt easier for children to see.
+ctx.strokeStyle='#b7dced32';ctx.lineWidth=1;for(let lat=-60;lat<=60;lat+=30){let y=(90-lat)/180*h;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
+},1024,512)}
+function cloudTexture(){return canvasTexture((ctx,w,h)=>{ctx.clearRect(0,0,w,h);for(let i=0;i<90;i++){let px=Math.random()*w,py=35+Math.random()*(h-70),rad=8+Math.random()*36;ctx.fillStyle='rgba(255,255,255,'+(0.13+Math.random()*.22)+')';ctx.beginPath();ctx.ellipse(px,py,rad,rad*.21,Math.random()*.4,0,Math.PI*2);ctx.fill()}},1024,512)}
+function moonTexture(){return canvasTexture((ctx,w,h)=>{ctx.fillStyle='#b8b7aa';ctx.fillRect(0,0,w,h);for(let i=0;i<120;i++){let x=Math.random()*w,y=Math.random()*h,r=1+Math.random()*15;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=i%3?'rgba(80,83,79,.18)':'rgba(246,240,217,.26)';ctx.fill();ctx.strokeStyle='rgba(67,72,72,.17)';ctx.lineWidth=1;ctx.stroke()}},512,256)}
+function latLonVector(lat,lon,r=1){let p=lat*rad,l=lon*rad;return new T.Vector3(Math.sin(l)*Math.cos(p)*r,Math.sin(p)*r,-Math.cos(l)*Math.cos(p)*r)}
+function approxEot(d){let b=2*Math.PI*(d-81)/364;return 9.87*Math.sin(2*b)-7.53*Math.cos(b)-1.5*Math.sin(b)}
+function updateScience(){let d=dayNumber(),hour=minutes/60,ang=2*Math.PI*((d-172)+(hour-12)/24)/DAYS+Math.PI;
+const ep=new T.Vector3(6.25*Math.cos(ang),0,6.25*Math.sin(ang));earthGroup.position.copy(ep);moonLine.position.copy(ep);
+const sunDir=ep.clone().negate().normalize();let dec=Math.asin(axisDir.dot(sunDir));
+// Choose rotation so that Foshan faces the Sun at local apparent noon.
+const noon=12+(120-longitude)/15-approxEot(d)/60,localSolarHour=hour-noon+12;
+const sLocal=sunDir.clone().applyQuaternion(axisQ.clone().invert());let targetAngle=Math.atan2(sLocal.x,sLocal.z);const mark=latLonVector(latitude,longitude);
+let baseAngle=Math.atan2(mark.x,mark.z);earth.rotation.y=targetAngle-baseAngle+(localSolarHour-12)*Math.PI/12;
+clouds.rotation.y=earth.rotation.y+.03;
+const up=mark.clone().applyAxisAngle(new T.Vector3(0,1,0),earth.rotation.y).applyQuaternion(axisQ).normalize();
+const sinAlt=clamp(up.dot(sunDir),-1,1),alt=Math.asin(sinAlt),isDay=alt>-.833*rad;
+let cosHA=-Math.tan(latitude*rad)*Math.tan(dec);cosHA=clamp(cosHA,-1,1);let daylight=2*Math.acos(cosHA)*12/Math.PI;
+const daysFromEpoch=(Date.UTC(2026,month-1,day,Math.floor(hour),Math.round((hour%1)*60))-Date.UTC(2024,0,1))/86400000;
+let mAngle=2*Math.PI*(daysFromEpoch/27.321661+.29);moon.position.set(ep.x+2.08*Math.cos(mAngle),.12*Math.sin(mAngle),ep.z+2.08*Math.sin(mAngle));moon.rotation.y=-mAngle;
+$('dayStatus').textContent=isDay?'☀️ 白天':'🌙 黑夜';$('dayStatus').style.color=isDay?'#ffda8d':'#b9ddff';
+$('declination').textContent=(dec>=0?'北纬 ':'南纬 ')+Math.abs(deg(dec)).toFixed(1)+'°';
+$('dayLength').textContent='约 '+daylight.toFixed(1)+' 小时';
+const season=month===12||month<=2?'冬天':month<=5?'春天':month<=8?'夏天':'秋天';$('seasonTag').textContent='北半球 · '+season;
+$('moonState').textContent='约 27 天绕一圈';
+$('story').textContent=(isDay?'现在佛山朝着太阳，是白天。':'现在佛山转到了背着太阳的一面，是黑夜。')+(dec>8*rad?'北半球比较朝向太阳，白昼通常更长。':dec< -8*rad?'北半球比较背向太阳，白昼通常更短。':'这段时间接近昼夜长短比较接近的季节。');
+$('challenge').textContent=minutes>=1140||minutes<360?'把时钟拨到中午12点，看佛山的变化。':'把时钟拨到晚上8点，看佛山会不会变黑？';
+$('sceneTitle').textContent=view==='foshan'?'📍 正在观察佛山':view==='earth'?'🌍 地球放大观察':'☀️ 太阳 · 地球 · 月亮';
+$('sceneSub').textContent=view==='foshan'?'镜头跟着佛山转，留意它变亮或变暗':view==='earth'?'拖动地球周围的视角，看看亮面和暗面':'地球绕太阳公转，月球围着地球转';
+return {ep,up,sunDir,dec,alt}
+}
+function renderClock(){let hr=Math.floor(minutes/60),mi=minutes%60;$('timeText').textContent=timeToString(minutes);$('timePeriod').textContent=(hr<12?'上午':'下午')+' · 北京时间';$('morning').classList.toggle('active',hr<12);$('afternoon').classList.toggle('active',hr>=12);$('hourHand').style.transform='rotate('+((hr%12)*30+mi*.5)+'deg)';$('minuteHand').style.transform='rotate('+(mi*6)+'deg)';clock.setAttribute('aria-valuenow',String(minutes));clock.setAttribute('aria-valuetext',timeToString(minutes)+' 北京时间')}
+function refresh(){renderClock();return updateScience()}
+for(let i=1;i<=12;i++){let b=document.createElement('button');b.className='month';b.textContent=i+'月';b.type='button';b.onclick=()=>chooseMonth(i);b.dataset.month=i;buttonMonths.appendChild(b)}
+function chooseMonth(m){month=m;day=m===3?20:m===9?22:21;$('dateLabel').textContent='2026 年 '+month+' 月 '+day+' 日';document.querySelectorAll('.month').forEach(b=>b.classList.toggle('active',Number(b.dataset.month)===m));document.querySelectorAll('[data-jump]').forEach(b=>b.classList.toggle('active',Number(b.dataset.jump)===m));refresh()}
+document.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>chooseMonth(Number(b.dataset.jump))));
+for(let i=1;i<=12;i++){const b=document.createElement('div');b.className='clock-n';const angle=2*Math.PI*i/12;const cRadius=clock.clientWidth*.375;b.style.left='calc(50% + '+(Math.sin(angle)*cRadius).toFixed(1)+'px)';b.style.top='calc(50% - '+(Math.cos(angle)*cRadius).toFixed(1)+'px)';b.textContent=i;$('clockNums').appendChild(b)}
+for(let i=0;i<60;i+=5){const tick=document.createElement('div');tick.className='tick';tick.style.transform='rotate('+(i*6)+'deg)';$('clockTicks').appendChild(tick)}
+let clockDragging=false;function setFromClock(e){const r=clock.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=(r.top+r.height/2)-e.clientY;let angle=(Math.atan2(dx,dy)*180/Math.PI+360)%360;let quarter=Math.round(angle/7.5)%48;let m12=quarter*15;let pm=minutes>=720;minutes=(pm?720:0)+m12;minutes%=1440;playing=false;$('playDay').textContent='▶ 看一天怎样过去';refresh()}
+clock.addEventListener('pointerdown',e=>{clockDragging=true;clock.setPointerCapture(e.pointerId);setFromClock(e)});clock.addEventListener('pointermove',e=>{if(clockDragging)setFromClock(e)});clock.addEventListener('pointerup',()=>{clockDragging=false});clock.addEventListener('pointercancel',()=>{clockDragging=false});
+clock.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowUp'){minutes=(minutes+15)%1440;refresh();e.preventDefault()}if(e.key==='ArrowLeft'||e.key==='ArrowDown'){minutes=(minutes+1425)%1440;refresh();e.preventDefault()}});
+$('morning').onclick=()=>{minutes%=720;playing=false;$('playDay').textContent='▶ 看一天怎样过去';refresh()};$('afternoon').onclick=()=>{minutes=minutes%720+720;playing=false;$('playDay').textContent='▶ 看一天怎样过去';refresh()};$('playDay').onclick=()=>{playMinuteFloat=minutes;playing=true;$('playDay').textContent='▶ 正在播放一天…'};$('stopDay').onclick=()=>{playing=false;$('playDay').textContent='▶ 看一天怎样过去'};
+let lastPointer=new Map(),pinchDist=0;const dom=renderer.domElement;
+function pointDist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+dom.addEventListener('pointerdown',e=>{dom.setPointerCapture(e.pointerId);lastPointer.set(e.pointerId,{x:e.clientX,y:e.clientY})});
+dom.addEventListener('pointermove',e=>{if(!lastPointer.has(e.pointerId))return;const prev=lastPointer.get(e.pointerId);const now={x:e.clientX,y:e.clientY};lastPointer.set(e.pointerId,now);if(lastPointer.size>=2){const a=[...lastPointer.values()];const d=pointDist(a[0],a[1]);if(pinchDist)zoom=clamp(zoom*pinchDist/d,.55,2.8);pinchDist=d;return}pinchDist=0;if(view==='foshan')setView('earth');yaw-=(now.x-prev.x)*.006;pitch=clamp(pitch+(now.y-prev.y)*.006,-1.24,1.3)});
+function pointerEnd(e){lastPointer.delete(e.pointerId);pinchDist=0}dom.addEventListener('pointerup',pointerEnd);dom.addEventListener('pointercancel',pointerEnd);
+dom.addEventListener('wheel',e=>{e.preventDefault();zoom=clamp(zoom*(e.deltaY>0?1.1:.9),.55,2.8)},{passive:false});
+function setView(v){view=v;document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));zoom=1;refresh()}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
+$('resetView').onclick=()=>{yaw=.48;pitch=.3;setView('all')};
+let prevWidth=0,prevHeight=0;
+function frame(t){requestAnimationFrame(frame);let elapsed=Math.min(.05,(t-(rafLast||t))/1000);rafLast=t;if(playing){playMinuteFloat=(playMinuteFloat+elapsed*60)%1440;minutes=(Math.round(playMinuteFloat/15)*15)%1440;$('playDay').textContent='▶ 正在播放一天…'}
+const state=refresh();const rect=stage.getBoundingClientRect();if(Math.abs(rect.width-prevWidth)>1||Math.abs(rect.height-prevHeight)>1){prevWidth=rect.width;prevHeight=rect.height;camera.aspect=rect.width/Math.max(1,rect.height);camera.updateProjectionMatrix();renderer.setSize(rect.width,rect.height,false)}
+let target,dist,dir;
+if(view==='all'){target=state.ep.clone().multiplyScalar(.48);dist=Math.max(12.2,11.8/Math.max(.58,camera.aspect));dir=new T.Vector3(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch))}
+else if(view==='earth'){target=state.ep.clone();dist=4.35;dir=new T.Vector3(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch))}
+else{target=state.ep.clone();dist=4.25;dir=state.up.clone().multiplyScalar(.94).add(axisDir.clone().multiplyScalar(.15)).normalize()}
+camera.position.copy(target.clone().addScaledVector(dir,dist*zoom));camera.lookAt(target);renderer.render(scene,camera)
+}
+chooseMonth(6);refresh();requestAnimationFrame(frame);
+})();
+</script><script>document.addEventListener('dblclick',e=>{if(e.target.closest('canvas,button,a,svg'))e.preventDefault()},{passive:false})</script></body></html>

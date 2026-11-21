@@ -1,0 +1,14 @@
+(function(){
+const $=(q,root=document)=>root.querySelector(q);
+let sound=true,ctx=null,lastTap=0;
+function sfx(type='good') { if(!sound)return;try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();let notes=type==='launch'?[392,493,587]:type==='good'?[523,659,784,1046]:type==='tap'?[660]:[300,340];notes.forEach((f,i)=>{let o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(f,ctx.currentTime+i*.10);g.gain.setValueAtTime(0,ctx.currentTime+i*.10);g.gain.linearRampToValueAtTime(.10,ctx.currentTime+i*.10+.015);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+i*.10+.20);o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+i*.10);o.stop(ctx.currentTime+i*.10+.22)})}catch{}}
+function talk(str){if(!sound||!('speechSynthesis'in window))return;try{speechSynthesis.cancel();let utter=new SpeechSynthesisUtterance(str);utter.lang='zh-CN';utter.rate=.94;utter.pitch=1.13;utter.volume=.85;speechSynthesis.speak(utter)}catch{}}
+function cheer(el,text='太棒啦！'){sfx('good');let r=el.getBoundingClientRect();for(let i=0;i<18;i++){let span=document.createElement('div');span.className='sparkle';span.textContent=['⭐','✨','🎉','💫','🌟'][i%5];span.style.left=`${Math.max(2,Math.random()*r.width-20)}px`;span.style.top=`${Math.max(15,Math.random()*r.height*.85)}px`;span.style.setProperty('--dx',`${(Math.random()-.5)*170}px`);span.style.setProperty('--dy',`${-80-Math.random()*100}px`);span.style.setProperty('--rot',`${Math.random()*120-60}deg`);el.appendChild(span);setTimeout(()=>span.remove(),900)};try{let n=Number(localStorage.getItem('zz_stars')||'0');localStorage.setItem('zz_stars',String(n+1))}catch{}if(text)talk(text)}
+function infoDialog(){let b=$('[data-dad]'),d=$('#dadDialog');if(b&&d){b.addEventListener('click',()=>d.showModal());d.querySelector('[data-close]').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()})}}
+function soundButton(){let b=$('[data-sound]');if(b){b.textContent='🔊';b.setAttribute('aria-label','关闭声音');b.addEventListener('click',()=>{sound=!sound;b.textContent=sound?'🔊':'🔇';b.setAttribute('aria-label',sound?'关闭声音':'打开声音');if(sound)sfx('tap');else if(window.speechSynthesis)speechSynthesis.cancel()})}}
+// iPad: touch-action manipulation disables double-tap-to-zoom; protect game canvas from incidental double taps.
+document.addEventListener('dblclick',e=>{if(e.target.closest('button,a,.playzone,svg'))e.preventDefault()},{passive:false});
+document.addEventListener('touchend',e=>{const target=e.target;if(!target.closest('.playzone'))return;let now=Date.now();if(now-lastTap<300&&e.cancelable)e.preventDefault();lastTap=now},{passive:false});
+document.addEventListener('DOMContentLoaded',()=>{infoDialog();soundButton()});
+window.ZZ={q:$,sfx,talk,cheer};
+})();
