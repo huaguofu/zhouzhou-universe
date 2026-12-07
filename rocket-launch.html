@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#10224e">
+<title>火箭发射任务｜粥粥的科学游乐园</title>
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#fff;--glass:rgba(255,255,255,.13);--line:rgba(255,255,255,.25)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;-webkit-text-size-adjust:100%;overscroll-behavior:none}body{background:#0a1740;min-height:100svh}button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:4px solid #ffdb69;outline-offset:2px}button:disabled{opacity:.45;cursor:default}
+.app{min-height:100svh;max-width:1350px;margin:auto;display:flex;flex-direction:column;padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));gap:9px}
+.top{height:56px;display:flex;align-items:center;justify-content:space-between;gap:8px}.top-left,.top-right{display:flex;align-items:center;gap:9px}.back,.smallbtn{border:1px solid var(--line);background:#273b68;color:white;border-radius:17px;padding:10px 14px;text-decoration:none;font-size:15px;font-weight:900;min-height:44px}.back{display:flex;align-items:center;gap:5px}.branding{font-size:clamp(17px,2.7vw,24px);font-weight:1000;letter-spacing:.2px;white-space:nowrap}.branding span{color:#ffdf86}.smallbtn{white-space:nowrap}
+.scene{flex:1;position:relative;min-height:360px;isolation:isolate;overflow:hidden;border-radius:28px;background:linear-gradient(180deg,#216bb5 0%,#66bdf4 53%,#c5eeff 100%);box-shadow:inset 0 0 0 1px #ffffff35,0 13px 35px #050c2855;transition:background 1.4s;touch-action:manipulation}
+.scene.upper{background:linear-gradient(180deg,#0c1741,#244987 52%,#5ba6d3)}.scene.space{background:linear-gradient(180deg,#05091b,#0a1848 68%,#254980)}
+.stars{position:absolute;inset:0;opacity:0;transition:opacity 1s;pointer-events:none}.scene.space .stars,.scene.upper .stars{opacity:1}.star{position:absolute;display:block;width:3px;height:3px;border-radius:50%;background:white;box-shadow:0 0 5px #fff9;animation:twinkle 2s ease-in-out infinite alternate}.scene.upper .stars{opacity:.35}
+.sun-glow{position:absolute;right:11%;top:13%;width:90px;height:90px;border-radius:50%;background:#fff3a8;box-shadow:0 0 0 17px #fff5bb44,0 0 70px 35px #fffa9b40;transition:opacity 1s}.space .sun-glow,.upper .sun-glow{opacity:.35;transform:scale(.65)}
+.cloud{position:absolute;background:#ffffffb5;height:40px;width:150px;border-radius:50%;box-shadow:23px -14px 0 3px #fff9,-27px 1px 0 5px #fff9;opacity:.7;animation:cloudslide 18s linear infinite;pointer-events:none}.cloud.one{top:35%;left:14%;transform:scale(.65)}.cloud.two{top:57%;right:8%;transform:scale(.8);animation-delay:-11s}.upper .cloud,.space .cloud{opacity:0}
+.launchground{position:absolute;bottom:0;left:0;right:0;height:90px;background:linear-gradient(180deg,#6b8d69,#356a53);clip-path:polygon(0 35%,15% 15%,42% 32%,65% 10%,100% 27%,100% 100%,0 100%);transition:transform 1.3s,opacity 1s}.launchpad{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);width:min(350px,52vw);height:30px;border-radius:15px 15px 3px 3px;background:#4b6174;border-top:8px solid #9aafb8;transition:transform 1.4s,opacity 1s}.gantry{position:absolute;bottom:42px;left:calc(50% - 108px);width:42px;height:min(58%,330px);border:5px solid #627389;background:repeating-linear-gradient(180deg,transparent 0 26px,#8399a7 26px 33px),repeating-linear-gradient(60deg,transparent 0 25px,#718b9b 25px 29px);transition:transform 1.4s,opacity 1s}.gantry:before{content:"";position:absolute;top:24%;left:100%;width:65px;height:11px;background:#7a8c9a}.gantry:after{content:"";position:absolute;top:53%;left:100%;width:55px;height:11px;background:#7a8c9a}.scene.launched .gantry,.scene.launched .launchground,.scene.launched .launchpad{transform:translateY(180%);opacity:0}
+.earth-curve{position:absolute;z-index:0;left:-15%;bottom:-250px;width:130%;height:330px;border-radius:50% 50% 0 0;background:radial-gradient(ellipse at 40% 35%,#50cd9f 0 8%,#156e81 8.5% 11%,#3d92cd 11% 39%,#19599d 45%,#14365f 65%);border-top:8px solid #90e4ff;box-shadow:0 -25px 55px #4e97e744;opacity:0;transition:bottom 1.7s,opacity 1.7s}.space .earth-curve{bottom:-215px;opacity:1}
+#rocketSvg{position:absolute;z-index:2;height:110%;max-height:640px;width:auto;max-width:90%;left:50%;bottom:-8%;transform:translateX(-50%);overflow:visible;filter:drop-shadow(0 10px 16px #09163630);transition:bottom 1s,transform 1s}.launched #rocketSvg{bottom:-1%;transform:translateX(-50%) rotate(-5deg)}.space #rocketSvg{bottom:1%;transform:translateX(-50%) rotate(-10deg)}.scene.paused *, .scene.paused *:before,.scene.paused *:after{animation-play-state:paused!important}
+#escapeTower,#boostL1,#boostL2,#boostR1,#boostR2,#stage1,#stage2,#fairingLeft,#fairingRight,#craft,#panels{transition:transform 1.55s cubic-bezier(.2,.67,.3,1),opacity 1.35s;transform-box:view-box}
+#escapeTower{opacity:1}.tower-gone #escapeTower{transform:translate(0,-125px) rotate(9deg);opacity:0}
+.boosters-gone #boostL1{transform:translate(-100px,145px) rotate(-15deg);opacity:0}.boosters-gone #boostL2{transform:translate(-64px,135px) rotate(-8deg);opacity:0}.boosters-gone #boostR1{transform:translate(100px,145px) rotate(15deg);opacity:0}.boosters-gone #boostR2{transform:translate(64px,135px) rotate(8deg);opacity:0}
+.first-gone #stage1{transform:translate(30px,225px) rotate(8deg);opacity:0}.fairing-gone #fairingLeft{transform:translate(-105px,-12px) rotate(-24deg);opacity:0}.fairing-gone #fairingRight{transform:translate(105px,-12px) rotate(24deg);opacity:0}
+.second-gone #stage2{transform:translate(26px,185px) rotate(10deg);opacity:0}
+#panels{opacity:0;transform:scale(.1)}.panels-open #panels{opacity:1;transform:scale(1)}
+#flame1,#flame2{transform-origin:151px 440px;animation:flame .18s ease-in-out infinite alternate}#flame1{opacity:0}#flame2{opacity:0}.engine-one #flame1{opacity:1}.engine-two #flame2{opacity:1}
+.exhaust{position:absolute;left:50%;bottom:9%;z-index:1;width:72px;height:170px;transform:translateX(-50%);background:linear-gradient(180deg,#fffaddaa,#ff8e1c7c,transparent);filter:blur(13px);opacity:0;pointer-events:none}.engine-one .exhaust,.engine-two .exhaust{opacity:.65;animation:exhaust .25s ease-in-out infinite alternate}
+.hud{position:absolute;z-index:5;top:14px;left:15px;width:min(330px,45%);border:1px solid #ffffff62;background:linear-gradient(135deg,#092552d9,#133d73bd);border-radius:21px;padding:14px 17px;backdrop-filter:blur(8px)}.mission{font-weight:900;font-size:12px;letter-spacing:1px;color:#b6eaff}.event-title{font-size:clamp(20px,3vw,29px);font-weight:1000;margin:7px 0}.event-desc{font-size:clamp(14px,1.75vw,17px);line-height:1.4;font-weight:800;color:#f0f5ff;margin:0;max-width:330px}.timetag{margin-top:10px;display:inline-block;background:#ffffff27;border-radius:99px;padding:5px 11px;font-size:13px;font-weight:900;font-variant-numeric:tabular-nums}
+.progressbox{position:absolute;z-index:5;top:15px;right:16px;display:flex;align-items:center;gap:7px;background:#0b285ebd;border:1px solid #fff6;border-radius:50px;padding:9px 13px;font-size:14px;font-weight:1000}.progressbox .staricon{font-size:20px}
+.speech{position:absolute;z-index:6;right:14px;bottom:17px;max-width:220px;padding:9px 13px;border:2px solid #fffb;background:#ffffffed;color:#264b6b;border-radius:19px 19px 6px 19px;font-size:14px;font-weight:1000;text-align:center;box-shadow:0 5px 0 #10274a2b}.speech:before{content:"🧑‍🚀";margin-right:5px}
+.bigcounter{position:absolute;z-index:6;top:42%;right:12%;font-size:clamp(80px,14vw,170px);font-weight:1000;color:#fff;text-shadow:0 9px 0 #103b8688,0 0 28px #ffdb97;pointer-events:none;line-height:1;opacity:0;transform:scale(.9);transition:opacity .3s,transform .3s}.counting .bigcounter{opacity:1;transform:scale(1)}
+.burst{position:absolute;z-index:8;inset:0;pointer-events:none;display:none}.complete .burst{display:block}.spark{position:absolute;top:50%;left:50%;font-size:32px;animation:pop 2s infinite}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.leftcontrols{display:flex;align-items:center;gap:9px}.mainbtn{min-width:235px;min-height:70px;white-space:nowrap;background:linear-gradient(#ffe987,#ffb633);border:0;border-radius:25px;color:#5c3300;font-size:clamp(20px,3vw,27px);font-weight:1000;box-shadow:0 7px 0 #c78424,0 10px 22px #0004;padding:15px 24px;transition:transform .12s}.mainbtn:active{transform:translateY(4px);box-shadow:0 3px 0 #c78424}.controlbtn{min-height:60px;min-width:100px;background:#243e73;color:#fff;border:1px solid #5d80b6;border-radius:21px;padding:12px 15px;font-size:18px;font-weight:900}.controlbtn:active{background:#35599a}.tipbar{display:flex;align-items:center;gap:10px;min-height:30px;padding:0 5px;color:#d7e7ff;font-size:13px;font-weight:800}.dots{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.dot{width:9px;height:9px;background:#6177a3;border-radius:50%;transition:background .2s,transform .2s}.dot.past{background:#71dba9}.dot.active{background:#ffdd65;transform:scale(1.4)}
+.drawer{border:1px solid #455f8c;background:#132851;border-radius:19px;color:#deebff;overflow:hidden}.drawer>summary{cursor:pointer;list-style:none;padding:13px 18px;font-weight:900;font-size:14px;touch-action:manipulation}.drawer>summary:after{content:"⌄";float:right}.drawer[open]>summary:after{content:"⌃"}.drawer-body{padding:0 18px 14px;font-size:14px;line-height:1.7;color:#ccdcf6}.drawer-body p{margin:7px 0}.drawer-body a{color:#a5e9ff}.drawer-body strong{color:white}
+@keyframes twinkle{to{opacity:.3;transform:scale(.6)}}@keyframes cloudslide{to{translate:50px 0}}@keyframes flame{to{transform:scaleY(1.18) scaleX(.86)}}@keyframes exhaust{to{transform:translateX(-50%) scaleX(.72)}}@keyframes pop{0%{opacity:0;transform:translate(0,0) rotate(0)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(260deg)}}
+@media(max-width:700px){.top{height:46px}.branding{font-size:16px}.back,.smallbtn{padding:7px 10px;font-size:13px;border-radius:14px;min-height:40px}.scene{min-height:330px;border-radius:19px}#rocketSvg{height:84%;bottom:-2%}.launched #rocketSvg{bottom:1%}.space #rocketSvg{bottom:3%}.hud{width:min(260px,54%);padding:10px 12px;top:10px;left:10px}.event-title{font-size:20px;margin:3px 0}.event-desc{font-size:13px}.timetag{margin-top:7px;font-size:12px}.progressbox{font-size:12px;padding:7px 9px;right:9px}.speech{font-size:12px;right:8px;bottom:9px;max-width:160px}.bigcounter{right:8%;top:48%;font-size:90px}.mainbtn{min-width:0;flex:1;min-height:59px;font-size:20px;padding:11px 14px}.leftcontrols{width:100%}.controlbtn{min-width:78px;min-height:55px;font-size:15px;padding:8px 9px}.controls{gap:8px}.tipbar{font-size:12px}.top-left{gap:6px}.top-right{gap:5px}}
+@media(max-width:375px){.branding{font-size:13px}.hud{width:57%}.event-title{font-size:18px}.event-desc{font-size:12px}.progressbox{top:auto;bottom:76px}.controlbtn{min-width:70px}.mainbtn{font-size:18px}}
+@media(max-height:710px) and (min-width:680px){.scene{min-height:305px}.top{height:45px}.controlbtn{min-height:52px}.mainbtn{min-height:56px}.drawer>summary{padding:9px 16px}}
+@media(prefers-reduced-motion:reduce){.star,.cloud,#flame1,#flame2,.exhaust{animation-duration:1.2s}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+  <div class="top-left"><a class="back" href="./index.html" aria-label="返回游乐园">⌂ 首页</a><div class="branding">🚀 <span>粥粥</span>发射指挥中心</div></div>
+  <div class="top-right"><button id="soundBtn" class="smallbtn" aria-label="切换声音">🔊 声音</button></div>
+</header>
+<main class="scene" id="scene" aria-label="火箭发射动画">
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="sun-glow" aria-hidden="true"></div><div class="cloud one" aria-hidden="true"></div><div class="cloud two" aria-hidden="true"></div>
+  <div class="earth-curve" aria-hidden="true"></div><div class="gantry" aria-hidden="true"></div><div class="launchground" aria-hidden="true"></div><div class="launchpad" aria-hidden="true"></div><div class="exhaust" aria-hidden="true"></div>
+  <section class="hud" aria-live="polite" aria-atomic="true"><div class="mission">🌟 小小航天任务</div><h1 class="event-title" id="eventTitle">准备发射！</h1><p class="event-desc" id="eventDesc">按黄色按钮，倒数5秒，送飞船去太空！</p><div class="timetag" id="timeTag">T－5 秒</div></section>
+  <div class="progressbox"><span class="staricon">⭐</span><span id="progressText">0 / 10</span></div>
+  <div class="bigcounter" id="bigcounter" aria-hidden="true">5</div>
+  <svg id="rocketSvg" viewBox="0 0 320 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="可逐渐分离的卡通长征二号F风格火箭和飞船">
+    <defs>
+      <linearGradient id="whiteBody" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#cbd9eb"/><stop offset=".45" stop-color="#fff"/><stop offset=".8" stop-color="#f5f8ff"/><stop offset="1" stop-color="#b9cde4"/></linearGradient>
+      <linearGradient id="orangeFire" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff9b4"/><stop offset=".4" stop-color="#ffc94a"/><stop offset="1" stop-color="#ff6424"/></linearGradient>
+      <linearGradient id="bluePanel" x1="0" x2="1"><stop stop-color="#12295d"/><stop offset=".5" stop-color="#2167cb"/><stop offset="1" stop-color="#12295d"/></linearGradient>
+    </defs>
+    <g id="flame1"><path d="M132 435 Q131 472 150 508 Q174 470 170 435Z" fill="url(#orangeFire)" opacity=".94"/><path d="M143 440 Q144 470 151 483 Q160 464 159 440Z" fill="#fff7c7"/></g>
+    <g id="flame2"><path d="M133 255 Q135 282 151 325 Q166 280 170 255Z" fill="url(#orangeFire)"/><path d="M145 255 Q145 275 151 300 Q158 274 157 255Z" fill="#fff3aa"/></g>
+    <!-- 四个助推器：背面一对和前面一对 -->
+    <g id="boostL2"><path d="M90 273 L90 413 L109 413 L109 273 Q99 253 90 273Z" fill="#b2c8e2" stroke="#5f7b9e" stroke-width="2"/><path d="M89 405 H109 L104 434 H94Z" fill="#496782"/><path d="M89 350 H110 V358 H89" fill="#f75b5b"/></g>
+    <g id="boostR2"><path d="M191 273 L191 413 L211 413 L211 273 Q201 253 191 273Z" fill="#cbdcf1" stroke="#5f7b9e" stroke-width="2"/><path d="M191 405 H211 L207 434 H196Z" fill="#496782"/><path d="M190 350 H212 V358 H190" fill="#f75b5b"/></g>
+    <g id="boostL1"><path d="M107 275 L107 421 L131 421 L131 275 Q119 251 107 275Z" fill="url(#whiteBody)" stroke="#6f88a7" stroke-width="2"/><rect x="107" y="344" width="24" height="13" fill="#ed6767"/><path d="M110 415 H129 L125 450 H114Z" fill="#627994"/><path d="M112 282 H126" stroke="#99b2d2" stroke-width="5"/></g>
+    <g id="boostR1"><path d="M170 275 L170 421 L194 421 L194 275 Q182 251 170 275Z" fill="url(#whiteBody)" stroke="#6f88a7" stroke-width="2"/><rect x="170" y="344" width="24" height="13" fill="#ed6767"/><path d="M172 415 H191 L187 450 H177Z" fill="#627994"/><path d="M175 282 H189" stroke="#99b2d2" stroke-width="5"/></g>
+    <!-- 一级箭体 -->
+    <g id="stage1"><rect x="127" y="247" width="47" height="183" rx="5" fill="url(#whiteBody)" stroke="#8196b7" stroke-width="2"/><rect x="127" y="275" width="47" height="23" fill="#f45a58"/><rect x="127" y="399" width="47" height="10" fill="#8babc8"/><path d="M130 429 H171 L166 457 H135Z" fill="#55708d"/><path d="M135 430 H166" stroke="#b2c7db" stroke-width="4"/><text x="151" y="343" font-size="15" font-weight="900" fill="#244f8b" text-anchor="middle">中国</text><text x="151" y="361" font-size="14" font-weight="900" fill="#244f8b" text-anchor="middle">航天</text></g>
+    <!-- 二级箭体 -->
+    <g id="stage2"><rect x="128" y="154" width="46" height="104" rx="5" fill="url(#whiteBody)" stroke="#7085a1" stroke-width="2"/><rect x="128" y="228" width="46" height="11" fill="#ef6866"/><path d="M134 257 H168 L164 270 H138Z" fill="#57738e"/><rect x="134" y="194" width="34" height="5" rx="2" fill="#9dc2e2"/></g>
+    <!-- 神舟风格飞船：在整流罩后面 -->
+    <g id="craft">
+      <g id="panels"><rect x="46" y="128" width="89" height="27" rx="3" fill="url(#bluePanel)" stroke="#85b7fa" stroke-width="3"/><rect x="167" y="128" width="89" height="27" rx="3" fill="url(#bluePanel)" stroke="#85b7fa" stroke-width="3"/><g stroke="#a3d6ff" stroke-width="1.2"><path d="M68 129 V153 M89 129 V153 M110 129 V153 M188 129 V153 M209 129 V153 M231 129 V153 M47 141 H255"/></g></g>
+      <path d="M141 125 H163 L169 166 H134Z" fill="#c9d8ed" stroke="#738eae" stroke-width="2"/><path d="M139 105 L151 90 L164 105 L162 126 H141Z" fill="#f7f9ff" stroke="#6984a7" stroke-width="2"/><rect x="143" y="134" width="17" height="17" rx="3" fill="#4394ce"/><circle cx="151" cy="114" r="6" fill="#79d5f9" stroke="#3578ae" stroke-width="2"/>
+    </g>
+    <!-- 整流罩左右半罩 -->
+    <g id="fairingLeft"><path d="M151 56 Q119 76 116 121 L116 161 L151 161Z" fill="url(#whiteBody)" stroke="#6c88af" stroke-width="2"/><path d="M116 149 H151" stroke="#d24c54" stroke-width="8"/></g>
+    <g id="fairingRight"><path d="M151 56 Q183 76 186 121 L186 161 L151 161Z" fill="url(#whiteBody)" stroke="#6c88af" stroke-width="2"/><path d="M151 149 H186" stroke="#d24c54" stroke-width="8"/></g>
+    <g id="escapeTower"><path d="M151 15 L151 56" stroke="#eef4ff" stroke-width="7" stroke-linecap="round"/><path d="M150 10 L142 33 L160 33Z" fill="#3d5676"/><path d="M146 48 L137 58 M156 48 L165 58" stroke="#cddbed" stroke-width="3"/><path d="M151 13 L151 4" stroke="#f9c563" stroke-width="2"/></g>
+  </svg>
+  <div class="burst" id="burst" aria-hidden="true"></div>
+  <div class="speech" id="speech">粥粥指挥官，准备好了吗？</div>
+</main>
+<div class="controls">
+  <div class="leftcontrols"><button id="mainBtn" class="mainbtn">🚀 点我发射！</button><button id="pauseBtn" class="controlbtn" disabled>⏸ 暂停</button><button id="nextBtn" class="controlbtn" disabled>⏭ 下一步</button></div>
+  <button id="restartBtn" class="controlbtn">↻ 重来</button>
+</div>
+<div class="tipbar"><span id="hint">✨ 玩一次就能看到完整的火箭发射过程</span><span class="dots" id="dots" aria-label="发射进度"></span></div>
+<details class="drawer"><summary>👨‍🚀 爸爸讲解 · 真实火箭为什么要分开？</summary><div class="drawer-body"><p>这是一场<strong>参考长征二号F和神舟飞船</strong>的儿童科普演示。真实飞行大约10分钟才到船箭分离；这里为了好玩，压缩成几十秒。画面比例和飞行轨迹不是精确模拟。</p><p><strong>发射顺序：</strong>点火起飞 → 约120秒抛逃逸塔 → 约152秒分离四个助推器 → 约156秒一级关机、一二级交接、二级发动机工作 → 约210秒抛整流罩 → 约582秒二级发动机关机 → 约585秒飞船与火箭分离 → 飞船展开太阳能帆板。不同型号、不同任务的具体时间会不同。</p><p><strong>三个小问题：</strong>① 逃逸塔像什么？（航天员的安全保护装置）② 为什么扔掉助推器、一级火箭？（燃料用尽的部分太重，分离后更轻）③ 为什么展开“太阳能帆板”？（它不是遮光板，而是利用阳光发电的板子）</p><p>参考：<a href="https://www.cmse.gov.cn/xwzx/202211/t20221124_51608.html" target="_blank" rel="noopener">中国载人航天工程网 · 长征二号F</a>；<a href="https://www.xinhuanet.com/mil/2024-03/29/c_1212347239.htm" target="_blank" rel="noopener">新华网 · 多级火箭</a>。</p></div></details>
+</div>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const scene=$('scene'),main=$('mainBtn'),pause=$('pauseBtn'),next=$('nextBtn'),reset=$('restartBtn'),speech=$('speech'),title=$('eventTitle'),desc=$('eventDesc'),tag=$('timeTag'),hint=$('hint'),dots=$('dots'),progress=$('progressText'),countEl=$('bigcounter');
+// The timestamps are a teaching reference for CZ-2F/Shenzhou, not an exact telemetry replay.
+const steps=[
+ {name:'准备发射！',text:'按黄色按钮，倒数5秒，送飞船去太空！',say:'粥粥指挥官，准备好了吗？',time:'T－5 秒',hint:'✨ 戴好头盔，准备倒计时！'},
+ {name:'🔥 点火！起飞！',text:'发动机喷出火焰，火箭冲向天空！',say:'轰隆隆！飞起来啦！',time:'T＋0 秒',hint:'🔥 火箭靠发动机的推力升空'},
+ {name:'🛟 逃逸塔分离',text:'安全保护塔完成任务，先说再见！',say:'拜拜，逃逸塔！',time:'约 T＋120 秒',hint:'🛟 逃逸塔可以在紧急情况时保护航天员'},
+ {name:'🚀 助推器分离',text:'四个小帮手用完燃料，离开火箭！',say:'四个小帮手，辛苦啦！',time:'约 T＋152 秒',hint:'💡 丢掉用完的部分，火箭会更轻'},
+ {name:'🧯 一级发动机熄火',text:'第一级完成加速任务，关机啦！',say:'一级火箭完成工作！',time:'约 T＋156 秒',hint:'💡 一级与二级的交接几乎同时进行'},
+ {name:'🔥 二级点火！',text:'二级发动机接力，一级箭体分开！',say:'接力成功！继续飞！',time:'约 T＋156 秒',hint:'🚀 长征二号F在级间分离时二级发动机接力点火'},
+ {name:'🪄 抛掉整流罩',text:'保护飞船的外壳向两侧打开！',say:'飞船露出来啦！',time:'约 T＋210 秒',hint:'💡 整流罩在大气中保护飞船'},
+ {name:'✨ 二级发动机关机',text:'飞船已经飞得足够快，准备入轨！',say:'快到太空轨道啦！',time:'约 T＋582 秒',hint:'🌎 进入轨道不只是飞得高，还需要足够的横向速度'},
+ {name:'🛰️ 飞船与火箭分离',text:'神舟飞船独自出发，绕地球飞行！',say:'飞船出发啦！',time:'约 T＋585 秒',hint:'🛰️ 火箭负责把飞船送入太空'},
+ {name:'☀️ 展开太阳能帆板',text:'两片蓝色翅膀展开，开始收集阳光！',say:'打开阳光电池翅膀！',time:'入轨后',hint:'☀️ 太阳能帆板把阳光变成电，不是遮阳板'},
+ {name:'🏆 发射成功！',text:'太棒了！飞船已经在太空里工作！',say:'粥粥任务成功！再来一次！',time:'任务完成',hint:'🌟 你发现了火箭一步一步变轻的秘密！'}
+];
+let current=0,phase='idle',timer=null,remaining=0,due=0,paused=false,sound=true,ctx=null,lastTap=0;
+const stageTime=3200;
+// add stars with deterministic positioning
+for(let i=0;i<52;i++){const e=document.createElement('span');e.className='star';e.style.left=((i*71+23)%99)+'%';e.style.top=((i*i*17+13)%86)+'%';e.style.opacity=(.45+(i%5)*.1).toString();e.style.animationDelay=(-(i%7)*.32)+'s';$('stars').appendChild(e)}
+for(let i=0;i<18;i++){const e=document.createElement('span');e.className='spark';e.textContent=['⭐','✨','🌟'][i%3];const a=i*Math.PI*2/18,r=70+i%5*35;e.style.setProperty('--dx',Math.round(Math.cos(a)*r)+'px');e.style.setProperty('--dy',Math.round(Math.sin(a)*r)+'px');e.style.animationDelay=(i%4*.16)+'s';$('burst').appendChild(e)}
+for(let i=1;i<=10;i++){const d=document.createElement('span');d.className='dot';d.title=steps[i].name;dots.appendChild(d)}
+function playTone(freq=550,duration=.11){if(!sound)return;try{ctx??=new(window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.055,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+duration);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+duration)}catch(e){}}
+function speak(str){if(!sound||!('speechSynthesis'in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(str);u.lang='zh-CN';u.rate=1.04;u.pitch=1.18;u.volume=.85;speechSynthesis.speak(u)}catch(e){}}
+function cancelTimer(){if(timer!==null){clearTimeout(timer);timer=null}}
+function schedule(fn,ms){cancelTimer();remaining=ms;due=performance.now()+ms;timer=setTimeout(()=>{timer=null;if(!paused)fn()},ms)}
+function nextStage(){if(paused||phase!=='running')return;goStage(Math.min(current+1,10))}
+function setCountdownText(){countEl.textContent=String(Math.max(0,remainingCount));tag.textContent='T－'+remainingCount+' 秒';title.textContent='⏳ 倒计时！';desc.textContent='跟粥粥一起大声数：'+remainingCount+'！';speech.textContent='准备！'+remainingCount+'！';playTone(460+remainingCount*58,.1)}
+let remainingCount=5;
+function countTick(){if(paused)return;remainingCount--;if(remainingCount>0){setCountdownText();schedule(countTick,1000)}else{scene.classList.remove('counting');goStage(1)}}
+function launch(){if(phase!=='idle'&&phase!=='finished'){return}resetScene(false);phase='countdown';remainingCount=5;scene.classList.add('counting');pause.disabled=false;next.disabled=false;main.textContent='⏳ 倒计时中…';main.disabled=true;setCountdownText();schedule(countTick,1000)}
+function goStage(n){cancelTimer();current=n;phase=n===10?'finished':'running';paused=false;const s=steps[n];title.textContent=s.name;desc.textContent=s.text;tag.textContent=s.time;speech.textContent=s.say;hint.textContent=s.hint;progress.textContent=n+' / 10';scene.className='scene';if(n>=1)scene.classList.add('launched');if(n>=3&&n<6)scene.classList.add('upper');if(n>=6)scene.classList.add('space');if(n>=2)scene.classList.add('tower-gone');if(n>=3)scene.classList.add('boosters-gone');if(n>=5)scene.classList.add('first-gone');if(n>=6)scene.classList.add('fairing-gone');if(n>=8)scene.classList.add('second-gone');if(n>=9)scene.classList.add('panels-open');if(n===1||n===2||n===3)scene.classList.add('engine-one');if(n>=5&&n<=6)scene.classList.add('engine-two');if(n===10)scene.classList.add('complete');Array.from(dots.children).forEach((d,i)=>{d.className='dot'+(i<n?' past':'')+(i===n-1?' active':'')});
+ pause.disabled=n===10;next.disabled=n===10;main.disabled=n!==10;main.textContent=n===10?'🔁 再发射一次':'🚀 发射中…';pause.textContent='⏸ 暂停';if(n===10){playTone(660,.24);setTimeout(()=>playTone(880,.27),150);speak(s.say);try{const old=Number(localStorage.getItem('zz_stars')||'0');localStorage.setItem('zz_stars',String(old+1))}catch(e){}return}
+ playTone(n%2?720:520,.13);speak(s.say);schedule(nextStage,stageTime)}
+function resetScene(announce=true){cancelTimer();if('speechSynthesis'in window)try{speechSynthesis.cancel()}catch(e){}phase='idle';current=0;paused=false;scene.className='scene';title.textContent=steps[0].name;desc.textContent=steps[0].text;tag.textContent=steps[0].time;speech.textContent=steps[0].say;hint.textContent=steps[0].hint;progress.textContent='0 / 10';countEl.textContent='5';main.disabled=false;main.textContent='🚀 点我发射！';pause.disabled=true;pause.textContent='⏸ 暂停';next.disabled=true;Array.from(dots.children).forEach(d=>d.className='dot');if(announce)playTone(400,.12)}
+main.addEventListener('click',launch);reset.addEventListener('click',()=>resetScene());
+pause.addEventListener('click',()=>{if(phase!=='running'&&phase!=='countdown')return;if(!paused){paused=true;remaining=Math.max(0,due-performance.now());cancelTimer();scene.classList.add('paused');pause.textContent='▶ 继续';speech.textContent='暂停一下，再继续！'}else{paused=false;scene.classList.remove('paused');pause.textContent='⏸ 暂停';speech.textContent=steps[current].say;schedule(phase==='countdown'?countTick:nextStage,remaining||500)}});
+next.addEventListener('click',()=>{if(phase==='countdown'){scene.classList.remove('counting');paused=false;goStage(1);return}if(phase==='running'){paused=false;goStage(current+1)}});
+$('soundBtn').addEventListener('click',()=>{sound=!sound;$('soundBtn').textContent=sound?'🔊 声音':'🔇 静音';if(!sound&&'speechSynthesis'in window)try{speechSynthesis.cancel()}catch(e){}else playTone(750,.13)});
+// Prevent iPad double-tap zoom on this toy; leave ordinary button clicks functional.
+document.addEventListener('touchend',e=>{if(e.touches.length||e.changedTouches.length!==1)return;const now=Date.now();if(now-lastTap<300)e.preventDefault();lastTap=now},{passive:false});
+resetScene(false);
+})();
+</script>
+</body>
+</html>
