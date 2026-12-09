@@ -1,6 +1,13 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#fff0dc"><title>造一座小火山｜伊恩的科学游乐园</title><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;min-height:100%;font-family:ui-rounded,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;color:#653f3a;background:radial-gradient(circle at top left,#ffecc6,#fff4ea 60%,#e7f6f0);overscroll-behavior-y:contain}button,a{font:inherit}button{cursor:pointer;touch-action:manipulation}a{text-decoration:none;color:inherit}button:focus-visible,a:focus-visible{outline:4px solid #4786fb;outline-offset:3px}header{max-width:1160px;margin:auto;padding:15px 22px 8px;display:flex;justify-content:space-between;align-items:center;gap:10px}.back{display:block;min-height:48px;padding:12px 16px;background:white;border-radius:16px;box-shadow:0 4px 0 #e9d9cf;font-weight:1000}.headername{font-size:20px;font-weight:1000}.page{max-width:1160px;margin:auto;padding:0 22px 30px}h1{font-size:clamp(27px,3.5vw,39px);margin:7px 0 3px;font-weight:1000}.intro{font-size:16px;color:#a77d70;font-weight:800;margin:3px 0 16px}.game{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.72fr);gap:17px}.scene{position:relative;background:linear-gradient(#b0edff,#d7f9ff 55%,#fff4d8);border-radius:32px;overflow:hidden;min-height:465px;box-shadow:0 9px 0 #e8d6c8;touch-action:manipulation}.scene svg{position:absolute;width:100%;height:100%;inset:0;display:block}.viewLabel{position:absolute;top:16px;left:18px;border-radius:100px;background:#ffffffcf;color:#356c7b;padding:8px 13px;font-size:14px;font-weight:1000;pointer-events:none}.onStage{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);font-size:14px;font-weight:900;color:#fff;background:#77453bc7;border-radius:100px;padding:8px 14px;white-space:nowrap;pointer-events:none}.controls{background:#fff;border-radius:29px;box-shadow:0 8px 0 #ead9d5;padding:21px;display:flex;flex-direction:column;gap:13px}.face{font-size:45px}h2{font-size:27px;margin:0;font-weight:1000}.line{font-size:17px;line-height:1.65;font-weight:900;margin:0;min-height:65px}.progress{display:flex;gap:7px;margin:5px 0 0}.progress span{height:16px;border-radius:99px;flex:1;background:#f8e9df;box-shadow:inset 0 2px 3px #e0c2b0}.progress span.hot{background:linear-gradient(90deg,#ffc85d,#ff754c);box-shadow:0 3px 0 #ec9d49}.mainbtn{width:100%;background:#ffbb4c;color:#78431f;border:0;border-bottom:6px solid #e28a31;border-radius:25px;min-height:76px;padding:14px;font-size:23px;font-weight:1000;box-shadow:0 8px 16px #f8a84c42}.mainbtn:active{transform:translateY(3px);border-bottom-width:3px}.secondary{width:100%;border:0;border-bottom:4px solid #accbdb;border-radius:19px;background:#e5f5ff;color:#396785;padding:13px;font-size:16px;font-weight:1000;min-height:56px}.rock{border-radius:17px;background:#eff7f1;color:#55745f;padding:11px 15px;font-size:14px;font-weight:900;line-height:1.5}.jumparea{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.jump{background:#fff;padding:13px 17px;border-radius:60px;box-shadow:0 3px 0 #e8dad6;font-size:15px;font-weight:1000}.teacher{border-radius:22px;background:#ffffffc7;padding:14px 18px;margin-top:17px;line-height:1.7}.teacher summary{font-size:16px;font-weight:1000;cursor:pointer;touch-action:manipulation}.teacher p{font-size:14px;color:#79645f;margin:8px 0 0}.foot{color:#a38e88;text-align:center;font-size:12px;margin-top:20px}
 #underground{transition:opacity .45s ease}#ground{transition:fill .5s}#lavaFlow{opacity:0;transition:opacity .5s}#fume{opacity:0}#flying{opacity:0}.erupting #lavaFlow,.erupting #fume,.erupting #flying,.done #lavaFlow,.done #fume{opacity:1}.done #flying{opacity:0}.cooled #lavaFlow,.cooled #fume{opacity:0}.surfaceOnly #underground{opacity:0}.surfaceOnly .groundfill{opacity:1}.groundfill{opacity:.78;transition:opacity .4s}.magmaGlow{animation:glow 1.5s ease-in-out infinite alternate}@keyframes glow{from{filter:brightness(.87)}to{filter:brightness(1.2)}}.bubble{animation:bubbly 2s ease-in-out infinite alternate;transform-origin:center}@keyframes bubbly{to{transform:translateY(-14px)}}.erupting #lavaFlow{animation:lavaMove 1.2s ease-in-out infinite alternate}@keyframes lavaMove{50%{opacity:.7;filter:brightness(1.45)}}.erupting #fume{animation:smoke 1.4s ease-out infinite alternate;transform-origin:390px 115px}@keyframes smoke{to{transform:translateY(-22px) scale(1.1);opacity:.4}}.erupting #flying{animation:blast 1s ease-in-out infinite alternate;transform-origin:390px 160px}@keyframes blast{50%{transform:translateY(-19px);opacity:1}}@media(max-width:820px){header{padding:12px}.headername{font-size:16px}.page{padding:0 12px 25px}h1{font-size:28px}.intro{font-size:14px;margin-bottom:11px}.game{grid-template-columns:1fr;gap:12px}.scene{min-height:0;height:min(48vh,405px)}.controls{padding:13px 17px;display:grid;grid-template-columns:1fr 1fr;gap:9px}.controls .face{display:none}h2{font-size:22px}.line{min-height:0;font-size:15px;grid-column:1/-1}.progress{grid-column:1/-1}.mainbtn{min-height:65px;font-size:20px;grid-column:1/-1}.secondary{font-size:14px}.rock{font-size:13px;padding:11px}.viewLabel{font-size:12px}}@media(max-width:520px){.scene{height:320px}.onStage{font-size:12px}h2{grid-column:1/-1}.rock{grid-column:1/-1}.secondary{grid-column:1/-1}.controls{gap:9px}}
+.voicebar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#f4f9ff;border:2px solid #e4eeff;border-radius:18px;padding:9px;}
+.voiceBtn{font-size:14px;font-weight:1000;min-height:46px;border:2px solid #bddafa;border-radius:14px;padding:9px 12px;background:#e7f3ff;color:#275c8a;touch-action:manipulation}
+.voiceBtn[aria-pressed="true"]{background:#d9fae8;border-color:#8bdbad;color:#24694e}
+.voiceBtn:disabled{opacity:.55;cursor:default}
+.voiceStatus{font-size:12px;color:#54728d;font-weight:800;line-height:1.4;flex-basis:100%;min-height:17px}
+@media(max-width:820px){.voicebar{grid-column:1/-1;gap:8px}.voiceBtn{flex:1;padding:9px 8px;font-size:13px}}
+@media(max-width:500px){.voicebar{padding:7px}.voiceBtn{min-width:0}}
 </style></head><body><header><a class="back" href="./index.html">🏠 返回游乐园</a><span class="headername">🌋 小小火山建筑师</span><span style="font-size:25px">🪨</span></header>
 <main class="page"><h1>🌋 我来造一座火山！</h1><p class="intro">给地下加一点岩浆，看看地面会发生什么变化。</p>
 <section class="game"><div class="scene" id="scene"><svg id="picture" viewBox="0 0 780 470" role="img" aria-label="火山山体、地下岩浆房、上升通道以及喷发过程的剖面互动示意">
@@ -18,7 +25,11 @@
 <g id="flying" fill="#fb9c3d"><circle cx="361" cy="105" r="9"/><circle cx="427" cy="94" r="10"/><circle cx="326" cy="131" r="7"/><circle cx="452" cy="139" r="7"/><circle cx="397" cy="67" r="9"/><path d="M342 120l-17-10 10 20Z"/><path d="M445 117l20-17-5 25Z"/></g>
 <g id="coolRock" opacity="0"><path d="M267 244 Q328 201 387 157 Q446 210 514 244" fill="none" stroke="#414849" stroke-width="11" stroke-linecap="round" stroke-dasharray="24 7"/><text x="530" y="190" font-size="17" fill="#555" font-weight="1000">冷却的新岩石</text></g>
 </svg><div class="viewLabel" id="viewLabel">👀 地表 + 地下剖面图</div><div class="onStage" id="caption">下面有热热的岩石，只有一些地方会熔出岩浆</div></div>
-<div class="controls"><div><span class="face" id="emoji">🧑‍🔬</span><h2 id="headline">地下冒泡泡！</h2></div><p class="line" id="message">多按几次按钮，让岩浆沿着裂缝向上走。</p><div class="progress" id="progress" aria-label="岩浆进度"><span></span><span></span><span></span><span></span></div><button class="mainbtn" type="button" id="main">🔥 加一团岩浆！</button><button class="secondary" type="button" id="view">👀 只看地表</button><div class="rock" id="tip">💡 岩浆在地下，流出地面后叫「熔岩」。</div></div></section>
+<div class="controls"><div><span class="face" id="emoji">🧑‍🔬</span><h2 id="headline">地下冒泡泡！</h2></div><p class="line" id="message">多按几次按钮，让岩浆沿着裂缝向上走。</p><div class="progress" id="progress" aria-label="岩浆进度"><span></span><span></span><span></span><span></span></div><button class="mainbtn" type="button" id="main">🔥 加一团岩浆！</button><button class="secondary" type="button" id="view">👀 只看地表</button><div class="voicebar" role="group" aria-label="中文语音讲解">
+<button class="voiceBtn" type="button" id="voiceToggle" aria-pressed="true">🔊 自动朗读：开</button>
+<button class="voiceBtn" type="button" id="voiceReplay">🔁 再听一遍</button>
+<span class="voiceStatus" id="voiceStatus" role="status" aria-live="polite">点实验按钮就能听讲解</span>
+</div><div class="rock" id="tip">💡 岩浆在地下，流出地面后叫「熔岩」。</div></div></section>
 <div class="jumparea"><a class="jump" href="./earth-inside.html">🌏 火山下面是地球的哪一层？ →</a><a class="jump" href="./earth-magnetic.html">🧲 再看看地球的地磁保护罩 →</a></div>
 <details class="teacher"><summary>👨‍👦 爸爸讲解：火山是怎样形成的？</summary><p>地幔大部分是固态岩石，但在上地幔、地壳等特定环境中，岩石可能<b>局部熔融</b>形成岩浆。岩浆可沿裂缝上升，暂时聚集在地壳内的岩浆储存区；当条件合适时会喷发到地表，成为熔岩。岩浆喷发后冷却凝固，反复的喷发、堆积、侵蚀等过程可以逐渐形成不同形态的火山。<b>不是整层地幔都是岩浆海，也不是所有火山一定先把地面顶起来，再喷发。</b>这个小游戏把多次地质过程压缩成几个动作。地球上不同火山的喷发方式差别很大。参考：<a href="https://pubs.usgs.gov/gip/volc/text.html" target="_blank" rel="noopener">USGS 火山科普</a>、<a href="https://www.usgs.gov/programs/VHP/about-volcanoes" target="_blank" rel="noopener">USGS 火山介绍</a>。</p></details><p class="foot">© 伊恩的科学游乐园 · 火山截面与时间过程是教学示意</p></main>
 <script>
@@ -27,6 +38,72 @@ function copy(head,body,button,tip,emoji){$('#headline').textContent=head;$('#me
 function updateBar(){[...$('#progress').children].forEach((e,i)=>e.classList.toggle('hot',i<n))}
 function advance(){if(phase==='fill'){n=Math.min(n+1,4);updateGeo();updateBar();$('#caption').textContent=['','咕噜！岩浆开始聚起来','岩浆找到岩石裂缝了','看！地面正在慢慢隆起','岩浆快接近地表啦！'][n];if(n<4){copy(['','岩浆鼓起来啦！','找到上升的路！','地面鼓起来了！'][n],['','地下岩浆越来越多啦！','热热的岩浆沿裂缝向上。','小山开始鼓起来啦！'][n],'🔥 再加一团岩浆！','👆 点一次，看看下一步会怎样。','🫧')}else{phase='ready';copy('准备好了吗？','岩浆走到了地表附近！现在让火山喷发吧！','🌋 火山喷发！','💡 喷出地面的岩浆，名字叫「熔岩」。','🌋')}}else if(phase==='ready'){phase='erupt';scene.classList.add('erupting');$('#main').disabled=true;copy('哇！火山喷发啦！','喷出的熔岩顺着山坡向下流……','🌋 正在喷发！','✨ 喷发只是火山成长的一部分。','🎉');$('#caption').textContent='🌋 熔岩流出山口啦！';timer=setTimeout(()=>{phase='coolReady';$('#main').disabled=false;scene.classList.remove('erupting');scene.classList.add('done');copy('熔岩要冷却啦！','热热的熔岩慢慢变成坚硬岩石。','🧊 让熔岩冷却','🪨 许多次喷发堆积，才能慢慢长出火山。','🪨')},3100)}else if(phase==='coolReady'){phase='cooled';scene.classList.remove('done');scene.classList.add('cooled');$('#coolRock').setAttribute('opacity','1');$('#caption').textContent='🪨 冷却后的熔岩变成了岩石！';copy('你造出了小火山！','火山一点点成长，像在叠岩石积木！','🔁 再造一座火山！','🌱 火山的形成通常需要很长时间和多次活动。','⭐')}else{reset()}}
 function reset(){clearTimeout(timer);n=0;phase='fill';scene.classList.remove('erupting','done','cooled');$('#coolRock').setAttribute('opacity','0');$('#main').disabled=false;updateGeo();updateBar();$('#caption').textContent='下面有热热的岩石，只有一些地方会熔出岩浆';copy('地下冒泡泡！','多按几次按钮，让岩浆沿着裂缝向上走。','🔥 加一团岩浆！','💡 岩浆在地下，流出地面后叫「熔岩」。','🧑‍🔬')}
-$('#main').addEventListener('click',advance);$('#view').addEventListener('click',()=>{cut=!cut;scene.classList.toggle('surfaceOnly',!cut);$('#view').textContent=cut?'👀 只看地表':'🔍 切开地面看里面';$('#viewLabel').textContent=cut?'👀 地表 + 地下剖面图':'🌳 从地表看山的形状'});document.addEventListener('dblclick',e=>e.preventDefault());updateGeo();
+const INTRO_NARRATION='欢迎来到火山实验室！地下有很热的岩石，有些岩石会熔化成岩浆。按黄色按钮，看看它怎样向上移动。';
+function currentVolcanoNarration(){
+ if(phase==='fill'){
+  return [INTRO_NARRATION,
+    '咕噜咕噜！地下的岩浆正在慢慢聚集。',
+    '看！岩浆沿着岩石的裂缝往上走。',
+    '岩浆继续向上，地面的样子开始改变啦。',
+    ''][n]||INTRO_NARRATION;
+ }
+ if(phase==='ready')return '岩浆已经靠近地表！准备好了吗？点一下火山喷发，看看会发生什么。';
+ if(phase==='erupt')return '哇！火山喷发了！喷到地面上的岩浆叫熔岩。热热的熔岩沿山坡流下来啦！';
+ if(phase==='coolReady')return '喷发慢慢结束了。现在点一下，让熔岩冷却变成新的岩石！';
+ if(phase==='cooled')return '熔岩冷却后，变成坚硬的岩石。许多次喷发和堆积，能慢慢建成一座火山。太棒啦！';
+ return INTRO_NARRATION;
+}
+
+// iPad Safari 的语音必须由点击动作启动：打开页面时不自行播放。
+const canSpeak='speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+let voiceOn=canSpeak;
+let lastNarration=INTRO_NARRATION;
+let spokenVersion=0;
+function stopNarration(){
+ spokenVersion++;
+ if(canSpeak)window.speechSynthesis.cancel();
+}
+function refreshVoiceControls(){
+ const toggle=document.getElementById('voiceToggle');
+ const replay=document.getElementById('voiceReplay');
+ const status=document.getElementById('voiceStatus');
+ toggle.disabled=!canSpeak;replay.disabled=!canSpeak;
+ toggle.setAttribute('aria-pressed',String(voiceOn));
+ toggle.textContent=!canSpeak?'🔇 本设备暂不支持朗读':voiceOn?'🔊 自动朗读：开':'🔈 自动朗读：关';
+ if(!canSpeak)status.textContent='当前浏览器不支持语音，请使用 iPad Safari';
+ else status.textContent=voiceOn?'点实验按钮就能听讲解':'朗读已关闭';
+}
+function narrate(message){
+ lastNarration=message;
+ if(!canSpeak||!voiceOn)return;
+ stopNarration();
+ const version=spokenVersion;
+ const status=document.getElementById('voiceStatus');
+ const utter=new SpeechSynthesisUtterance(message);
+ utter.lang='zh-CN';utter.rate=.87;utter.pitch=1.06;utter.volume=1;
+ const voices=window.speechSynthesis.getVoices();
+ const zh=voices.find(v=>/^zh[-_](CN|Hans)/i.test(v.lang))||voices.find(v=>/^zh/i.test(v.lang));
+ if(zh)utter.voice=zh;
+ utter.onstart=()=>{if(version===spokenVersion)status.textContent='🔊 正在讲解…'};
+ utter.onend=()=>{if(version===spokenVersion)status.textContent='讲解结束，可以再听一遍'};
+ utter.onerror=()=>{if(version===spokenVersion)status.textContent='没有听到？点「再听一遍」试试'};
+ try{window.speechSynthesis.speak(utter)}catch(e){status.textContent='本设备暂时无法朗读'}
+}
+document.getElementById('voiceToggle').addEventListener('click',()=>{
+ if(!canSpeak)return;
+ voiceOn=!voiceOn;
+ stopNarration();
+ refreshVoiceControls();
+ if(voiceOn)narrate(lastNarration);
+});
+document.getElementById('voiceReplay').addEventListener('click',()=>{
+ if(!canSpeak)return;
+ if(!voiceOn){voiceOn=true;refreshVoiceControls()}
+ narrate(lastNarration);
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopNarration()});
+window.addEventListener('pagehide',stopNarration);
+refreshVoiceControls();
+$('#main').addEventListener('click',()=>{advance();narrate(currentVolcanoNarration())});$('#view').addEventListener('click',()=>{cut=!cut;scene.classList.toggle('surfaceOnly',!cut);$('#view').textContent=cut?'👀 只看地表':'🔍 切开地面看里面';$('#viewLabel').textContent=cut?'👀 地表 + 地下剖面图':'🌳 从地表看山的形状';narrate(cut?'现在切开地面，看看岩浆储存的地方和向上走的通道！':'现在只看地表！看一看小山和流下来的熔岩是什么样子。')});document.addEventListener('dblclick',e=>e.preventDefault());updateGeo();
 })();
 </script></body></html>

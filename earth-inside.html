@@ -2,28 +2,121 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#e8f7ff"><title>打开地球看看｜伊恩的科学游乐园</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;min-height:100%;font-family:ui-rounded,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;color:#244063;background:radial-gradient(circle at top left,#d2f8ef,#eff8ff 60%,#e9ecff);overscroll-behavior-y:contain}button,a{font:inherit}button{cursor:pointer;touch-action:manipulation}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible{outline:4px solid #4b91fd;outline-offset:3px}header{max-width:1180px;margin:auto;padding:15px 22px 10px;display:flex;align-items:center;justify-content:space-between;gap:12px}.back,.smallbtn{border:0;border-radius:18px;background:white;color:#355579;box-shadow:0 4px 0 #d8e4ed;padding:12px 18px;font-weight:1000;min-height:48px}.headername{font-size:20px;font-weight:1000}.pill{font-size:14px;border-radius:99px;background:#fff0ba;padding:9px 14px;font-weight:900}main{max-width:1180px;margin:auto;padding:0 22px 30px}h1{font-size:clamp(26px,3.5vw,37px);margin:5px 0 2px;font-weight:1000;letter-spacing:-1px}.hint{margin:2px 0 15px;color:#68829b;font-size:16px;font-weight:750}.game{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,.8fr);gap:16px;align-items:stretch}.board{background:radial-gradient(circle at 47% 42%,#2e77bd 0%,#102b5e 45%,#071a3e 100%);border-radius:32px;min-height:470px;overflow:hidden;position:relative;box-shadow:0 9px 0 #c6d8e8;display:flex;align-items:center;justify-content:center;touch-action:manipulation}.board:before{content:"✦    ·     ✧   ·      ✧   ✦  ·  ✧  ·  ✦";position:absolute;left:4%;top:7%;color:#a4d3ff;font-size:22px;opacity:.5;letter-spacing:16px;pointer-events:none}.board svg{width:100%;height:auto;max-height:465px;overflow:visible}.earthRot{transform-origin:365px 205px;animation:sway 8s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}#globe,#slice{transition:opacity .65s ease,transform .7s ease;transform-origin:365px 205px}#slice{opacity:0;transform:scale(.88);pointer-events:none}.opened #globe{opacity:0;transform:scale(.85);pointer-events:none}.opened #slice{opacity:1;transform:scale(1);pointer-events:auto}.layer{cursor:pointer;stroke:#ffffff29;stroke-width:2;transition:filter .18s}.layer:hover{filter:brightness(1.12)}.active-layer{stroke:#fff;stroke-width:4;filter:drop-shadow(0 0 5px #fff8)}.note{font-size:16px;fill:#dfeeff;font-weight:900;text-anchor:middle}.guide{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);white-space:nowrap;display:flex;align-items:center;gap:9px;color:#d4ebff;background:#061b3dbb;border-radius:50px;padding:8px 16px;font-weight:900;font-size:14px;pointer-events:none}.panel{border-radius:28px;background:#fff;padding:22px 22px 17px;box-shadow:0 8px 0 #dee8f4;display:flex;flex-direction:column;justify-content:space-between;gap:10px}.bigemoji{font-size:54px;line-height:1.15}h2{font-size:28px;margin:0;font-weight:1000}.short{font-size:18px;line-height:1.6;margin:2px 0 0;font-weight:900;min-height:62px}.sample{background:linear-gradient(145deg,#f5f7ff,#e8f4ff);border:2px solid #e4edf7;border-radius:19px;padding:12px;min-height:160px;display:flex;gap:10px;align-items:center}.sample svg{height:130px;width:55%;flex:0 0 55%}.sampleText{font-size:15px;font-weight:900;line-height:1.65}.sampleText small{font-size:12px;color:#69839e;font-weight:800;display:block}.action{border:0;border-bottom:6px solid #e59128;border-radius:22px;padding:17px 15px;background:#ffc347;color:#6b3e15;font-size:21px;font-weight:1000;min-height:68px;box-shadow:0 7px 18px #f8b64f34}.action:active{transform:translateY(3px);border-bottom-width:3px}.action.is-open{background:#9ae9b3;border-bottom-color:#56ac79;color:#215938}.pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-top:17px}.pick button{border:3px solid transparent;background:#fff;border-radius:18px;min-height:73px;font-size:17px;font-weight:1000;box-shadow:0 5px 0 #dae7ee}.pick b{display:block;width:21px;height:21px;border-radius:50%;margin:0 auto 5px;border:2px solid #ffffff95}.pick button[aria-pressed=true]{border-color:#476fd4;background:#e8f1ff;box-shadow:0 5px 0 #b1cbeb}.tips{margin-top:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.jump{border-radius:50px;background:white;padding:12px 16px;font-size:15px;font-weight:900;box-shadow:0 3px 0 #dae6f2}.teacher{margin-top:16px;background:#ffffffbb;border-radius:22px;padding:14px 19px;line-height:1.8}.teacher summary{cursor:pointer;font-size:16px;font-weight:1000;touch-action:manipulation}.teacher p{font-size:14px;margin:8px 0 0;color:#526a84}.foot{font-size:12px;color:#8090a1;text-align:center;margin-top:20px} @media(max-width:820px){main{padding:0 12px 22px}header{padding:12px}.headername{font-size:17px}h1{font-size:27px}.hint{font-size:14px}.game{grid-template-columns:1fr;gap:12px}.board{min-height:0;height:min(45vh,390px)}.board svg{max-height:100%;height:100%}.panel{padding:14px 17px;gap:8px;display:grid;grid-template-columns:1fr auto;align-items:center}.panel .bigemoji{display:none}.panel h2{font-size:22px}.short{min-height:0;font-size:15px;grid-column:1}.sample{min-height:105px;grid-row:1/3;grid-column:2;max-width:250px;padding:5px;width:230px}.sample svg{height:88px}.sampleText{font-size:12px}.action{grid-column:1/-1;min-height:58px;padding:10px;font-size:19px}.pick{margin-top:12px;gap:8px}.pick button{min-height:64px;font-size:15px}.guide{font-size:12px;bottom:8px}}@media(max-width:520px){.sample{width:100%;max-width:none;grid-row:3;grid-column:1/-1;min-height:96px}.sample svg{width:43%;flex-basis:43%;height:88px}.sampleText{font-size:14px}.short{grid-column:1/-1}.board{height:310px}.pick button{font-size:14px}.pick b{width:17px;height:17px}.short{font-size:14px}.headername{font-size:15px}.pill{display:none}.note{font-size:15px}}@media(prefers-reduced-motion:reduce){.earthRot{animation:none}}
+
+/* 选中时，整层发光；没有选中的岩层会变暗，方便小朋友识别。 */
+#focusEffects{pointer-events:none;opacity:0;transition:opacity .2s ease}
+.opened #focusEffects{opacity:1}
+#focusOutline,#focusInnerOutline{fill:none;stroke:#fff7c2;stroke-width:4.5;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 4px #ffe082)}
+#focusInnerOutline{stroke:#fff;stroke-width:3;stroke-dasharray:7 5}
+#focusFill{fill:#fff;fill-rule:evenodd;opacity:.14}
+#focusLabel{opacity:0;transition:opacity .18s ease;pointer-events:none}
+.opened #focusLabel{opacity:1}
+#focusCaptionText{font-weight:1000;fill:#1b4a71;paint-order:stroke;stroke:#fff;stroke-width:1}
+.voicebar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:3px 0}
+.voiceBtn{border:2px solid #cee0ff;background:#eaf4ff;color:#245583;border-radius:16px;min-height:48px;padding:10px 15px;font-size:15px;font-weight:1000;touch-action:manipulation}
+.voiceBtn[aria-pressed="true"]{background:#dcfbe9;border-color:#80d3aa;color:#226446}
+.voiceBtn:disabled{opacity:.55;cursor:default}
+.voiceStatus{color:#7189a0;font-size:12px;font-weight:800;line-height:1.3}
+.pick button[aria-pressed="true"]{background:#e5f7ff;border-color:#2d72e5;box-shadow:0 0 0 3px #fff,0 0 0 6px #ffcf52,0 5px 0 #aac6e5;transform:translateY(-2px)}
+@media(max-width:820px){.voicebar{grid-column:1/-1;gap:8px}.voiceBtn{min-height:45px;padding:8px 11px;font-size:14px}.voiceStatus{font-size:11px}}
+@media(max-width:520px){.voicebar{gap:6px}.voiceBtn{flex:1;padding:8px 6px;font-size:13px}.voiceStatus{width:100%;text-align:center}.pick button{min-height:68px}}
 </style></head><body>
 <header><a class="back" href="./index.html">🏠 返回游乐园</a><span class="headername">🌏 地底探险队</span><span class="pill">第 ① 站</span></header>
 <main><h1>🌏 地球里面藏着什么？</h1><p class="hint">点「切开地球」，再选一种颜色，看看里面是什么！</p>
 <section class="game"><div class="board" id="board">
 <svg viewBox="0 0 740 420" role="img" aria-label="地球和地壳、地幔、外核、内核的彩色剖面示意图">
-<defs><radialGradient id="ocean" cx="30%" cy="25%"><stop stop-color="#6cdbfa"/><stop offset=".6" stop-color="#2475d9"/><stop offset="1" stop-color="#12439c"/></radialGradient><radialGradient id="magma"><stop stop-color="#ffbc53"/><stop offset=".7" stop-color="#ff544d"/><stop offset="1" stop-color="#aa163c"/></radialGradient><radialGradient id="liquid"><stop stop-color="#fff6a0"/><stop offset=".7" stop-color="#ffd247"/><stop offset="1" stop-color="#e89117"/></radialGradient><radialGradient id="solid"><stop stop-color="#f2b875"/><stop offset=".5" stop-color="#a8623d"/><stop offset="1" stop-color="#6e3a30"/></radialGradient><clipPath id="planetclip"><circle cx="365" cy="205" r="155"/></clipPath><filter id="planetGlow"><feGaussianBlur stdDeviation="12"/></filter></defs>
+<defs><radialGradient id="ocean" cx="30%" cy="25%"><stop stop-color="#6cdbfa"/><stop offset=".6" stop-color="#2475d9"/><stop offset="1" stop-color="#12439c"/></radialGradient><radialGradient id="magma"><stop stop-color="#ffbc53"/><stop offset=".7" stop-color="#ff544d"/><stop offset="1" stop-color="#aa163c"/></radialGradient><radialGradient id="liquid"><stop stop-color="#fff6a0"/><stop offset=".7" stop-color="#ffd247"/><stop offset="1" stop-color="#e89117"/></radialGradient><radialGradient id="solid"><stop stop-color="#f2b875"/><stop offset=".5" stop-color="#a8623d"/><stop offset="1" stop-color="#6e3a30"/></radialGradient><clipPath id="planetclip"><circle cx="365" cy="205" r="155"/></clipPath><filter id="planetGlow"><feGaussianBlur stdDeviation="12"/></filter>
+<mask id="layerDimMask" maskUnits="userSpaceOnUse" x="0" y="0" width="740" height="420">
+<circle cx="365" cy="205" r="155" fill="white"/><path id="focusHole" fill="black" fill-rule="evenodd" d=""/>
+</mask>
+</defs>
 <circle cx="365" cy="205" r="166" fill="#8cdffe" opacity=".3" filter="url(#planetGlow)"/>
 <g id="globe" class="earthRot"><circle cx="365" cy="205" r="155" fill="url(#ocean)"/><g clip-path="url(#planetclip)" fill="#66d98f" stroke="#1f7c73" stroke-width="3"><path d="M244 97 Q285 62 316 94 L347 132 325 157 342 199 302 229 281 190 239 185 225 143Z"/><path d="M352 226 Q379 209 399 231 L411 267 385 320 351 343 326 302Z"/><path d="M404 86 Q461 69 493 117 L477 149 500 172 468 190 454 216 422 187 398 135Z"/><path d="M435 260 Q488 251 506 288 L467 314 419 302Z"/></g><ellipse cx="310" cy="142" rx="35" ry="10" fill="#ffffff" opacity=".66"/><ellipse cx="436" cy="223" rx="60" ry="12" fill="#ffffff" opacity=".42"/><path d="M365 50 A155 155 0 0 1 365 360 A85 155 0 0 0 365 50" fill="#051b4e" opacity=".25"/><circle cx="365" cy="205" r="155" fill="none" stroke="#c7f4ff" stroke-width="2"/></g>
 <g id="slice" aria-label="地球剖面"><circle cx="365" cy="205" r="155" fill="#3e9edc" data-l="0" class="layer"/><circle cx="365" cy="205" r="146" fill="url(#magma)" data-l="1" class="layer"/><circle cx="365" cy="205" r="88" fill="url(#liquid)" data-l="2" class="layer"/><circle cx="365" cy="205" r="46" fill="url(#solid)" data-l="3" class="layer"/>
-<g opacity=".4" fill="none" stroke="#ffda8c" stroke-linecap="round"><path d="M280 145q-45 65 5 128M462 159q34 71-10 132M345 75q-55 12-59 32" stroke-width="6"/><path d="M322 228q26-32 62-22M333 181q29-21 58-6" stroke-width="5"/></g><circle cx="365" cy="205" r="155" fill="none" stroke="#b2eaff" stroke-width="5"/><g fill="#fff" opacity=".9"><circle cx="363" cy="203" r="3"/><circle cx="386" cy="217" r="3"/></g></g>
+<g pointer-events="none" opacity=".4" fill="none" stroke="#ffda8c" stroke-linecap="round"><path d="M280 145q-45 65 5 128M462 159q34 71-10 132M345 75q-55 12-59 32" stroke-width="6"/><path d="M322 228q26-32 62-22M333 181q29-21 58-6" stroke-width="5"/></g><circle cx="365" cy="205" r="155" fill="none" stroke="#b2eaff" stroke-width="5"/><g pointer-events="none" fill="#fff" opacity=".9"><circle cx="363" cy="203" r="3"/><circle cx="386" cy="217" r="3"/></g>
+<!-- 减弱其他层的颜色，只保留当前选中的一整圈 -->
+<circle cx="365" cy="205" r="155" fill="#04142e" opacity=".72" mask="url(#layerDimMask)" pointer-events="none"/>
+<g id="focusEffects">
+<path id="focusFill" d=""/>
+<circle id="focusOutline" cx="365" cy="205" r="155"/>
+<circle id="focusInnerOutline" cx="365" cy="205" r="146"/>
+</g></g>
+<g id="focusLabel"><rect x="544" y="168" rx="20" width="157" height="43" fill="#fff9e3" stroke="#ffcf52" stroke-width="4"/><text x="622" y="196" text-anchor="middle" font-size="21" id="focusCaptionText">🌊 地壳</text><path d="M544 190 L524 205" fill="none" stroke="#ffcf52" stroke-width="5" stroke-linecap="round"/></g>
 <text x="365" y="397" class="note" id="bottomnote">地球像一个藏着秘密的大球 🌏</text>
 </svg><div class="guide" id="guide">👆 点按钮，打开地球</div></div>
 <div class="panel"><div><div class="bigemoji" id="emoji">🌏</div><h2 id="partTitle">地球的大秘密</h2></div><p class="short" id="partDesc">外面有蓝色海洋，里面却有四层不同的世界！</p>
 <div class="sample"><svg viewBox="0 0 200 120" id="rockSvg" aria-label="岩石和金属标本示意图"></svg><div class="sampleText" id="rockText">🔎 一会儿<br>看看岩石标本<small>岩石图是手绘示意</small></div></div>
+<div class="voicebar" aria-label="朗读控制">
+<button type="button" class="voiceBtn" id="voiceToggle" aria-pressed="true">🔊 自动朗读：开</button>
+<button type="button" class="voiceBtn" id="voiceReplay">🔁 再听一遍</button>
+<span id="voiceStatus" class="voiceStatus" role="status" aria-live="polite">点岩层就能听讲解</span>
+</div>
 <button class="action" id="next" type="button">🔍 切开地球！</button></div></section>
 <nav class="pick" aria-label="选择地球的四个层次"><button type="button" data-id="0" aria-pressed="false"><b style="background:#329cde"></b>🌊 地壳</button><button type="button" data-id="1" aria-pressed="false"><b style="background:#ff635a"></b>🪨 地幔</button><button type="button" data-id="2" aria-pressed="false"><b style="background:#ffc94b"></b>🟡 外核</button><button type="button" data-id="3" aria-pressed="false"><b style="background:#995a3b"></b>🟤 内核</button></nav>
 <div class="tips"><a class="jump" href="./earth-magnetic.html">🧲 接着看：地球的隐形保护罩 →</a><a class="jump" href="./volcano-lab.html">🌋 接着看：火山怎么形成？ →</a></div>
 <details class="teacher"><summary>👨‍👦 爸爸讲解：书上的颜色代表什么？</summary><p>为了配合绘本，动画使用蓝色地壳、红色地幔、黄色外核、褐色内核。这些不是地球内部的真实颜色。蓝色主要代表地球表面的大面积海水；<b>地壳其实是岩石</b>。地幔大部分为高温固态岩石，在漫长时间里能缓慢流动，只有部分地区的岩石发生局部熔融，才形成岩浆。外核主要是能流动的液态铁合金；内核虽然更热，却因为极高压力保持固态。<br>延伸：我们无法直接钻到地核，科学家主要通过地震波等证据研究地球内部。参考：<a href="https://pubs.usgs.gov/gip/dynamic/inside.html" target="_blank" rel="noopener">USGS 地球内部</a>。</p></details><p class="foot">© 伊恩的科学游乐园 · 颜色与尺寸是教学示意，不按真实比例绘制</p></main>
 <script>
 (()=>{'use strict';let opened=false,sel=0;const d=[{name:'🌊 地壳',emoji:'🌍',text:'最外面薄薄一层，是坚硬岩石。蓝色其实是海水的颜色！',sample:'花岗岩、玄武岩',note:'🌊 蓝色是海水；地壳是固体岩石。',kind:0},{name:'🪨 地幔',emoji:'🪨',text:'这里是热热的岩石！大部分是固体，少量地方会熔出岩浆。',sample:'橄榄岩（富含橄榄石）',note:'🔥 地幔不是一整片岩浆海。',kind:1},{name:'🟡 外核',emoji:'🌊',text:'主要是会流动的液态铁和镍！它的运动和地磁场有关。',sample:'液态金属（不是岩石）',note:'🧲 流动的金属帮助地球产生磁场。',kind:2},{name:'🟤 内核',emoji:'💪',text:'最里面主要是铁和镍。虽然非常热，却被巨大压力压成固体。',sample:'固态金属（不是岩石）',note:'💪 压力很大，内核是固体！',kind:3}];const q=s=>document.querySelector(s);const qa=s=>[...document.querySelectorAll(s)];
+const canSpeak='speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+let voiceOn=canSpeak;
+const voices=()=>window.speechSynthesis.getVoices();
+function stopTalking(){if(canSpeak)window.speechSynthesis.cancel();}
+function talk(message){
+ if(!canSpeak||!voiceOn)return;
+ // 发声必须由孩子主动点击触发，不在页面刚打开时自动播放。
+ stopTalking();
+ const utter=new SpeechSynthesisUtterance(message);
+ utter.lang='zh-CN';utter.rate=.86;utter.pitch=1.08;utter.volume=1;
+ const list=voices();
+ const zh=list.find(v=>/^zh[-_](CN|Hans)/i.test(v.lang))||list.find(v=>/^zh/i.test(v.lang));
+ if(zh)utter.voice=zh;
+ utter.onerror=()=>{q('#voiceStatus').textContent='没有听到？试试再听一遍';};
+ window.speechSynthesis.speak(utter);
+}
+function speakSelected(){
+ if(opened)talk(`我们找到${d[sel].name.replace(/^[^ ]+ /,'')}啦。${d[sel].text} ${d[sel].sample}，这是这里的材料。`);
+ else talk('我们来打开地球看看吧！地球里面有地壳、地幔、外核和内核。请点切开地球。');
+}
+function ringPath(outer,inner){
+ const circle=(r)=>`M ${365-r} 205 A ${r} ${r} 0 1 0 ${365+r} 205 A ${r} ${r} 0 1 0 ${365-r} 205 Z`;
+ return circle(outer)+(inner>0?' '+circle(inner):'');
+}
+function markLayer(i){
+ const outer=[155,146,88,46][i],inner=[146,88,46,0][i];
+ const path=ringPath(outer,inner);
+ q('#focusHole').setAttribute('d',path);
+ q('#focusFill').setAttribute('d',path);
+ q('#focusOutline').setAttribute('r',String(outer));
+ q('#focusInnerOutline').style.display=inner>0?'':'none';
+ if(inner>0)q('#focusInnerOutline').setAttribute('r',String(inner));
+ q('#focusCaptionText').textContent=d[i].name;
+}
+function updateVoiceUi(){
+ const toggle=q('#voiceToggle'),replay=q('#voiceReplay');
+ toggle.disabled=!canSpeak;replay.disabled=!canSpeak;
+ toggle.setAttribute('aria-pressed',String(voiceOn));
+ toggle.textContent=!canSpeak?'🔇 暂不支持朗读':voiceOn?'🔊 自动朗读：开':'🔈 自动朗读：关';
+ if(!canSpeak)q('#voiceStatus').textContent='可用 iPad Safari 尝试朗读';
+ else if(!voiceOn)q('#voiceStatus').textContent='朗读已关闭';
+ else q('#voiceStatus').textContent='点岩层就能听讲解';
+}
+
 function rocks(kind){const r=(x,y,n,fill)=>`<circle cx="${x}" cy="${y}" r="${n}" fill="${fill}"/>`;const make=(col,stroke,points,spots)=>`<polygon points="${points}" fill="${col}" stroke="${stroke}" stroke-width="4"/>${spots}`;let svg='';if(kind===0){svg=`<g transform="translate(0 0)">${make('#b8accd','#6c6388','14,78 31,25 79,15 101,46 98,93 44,103',Array.from({length:24},(_,i)=>r(23+(i*29)%70,28+(i*17)%63,2+(i%3),['#fff','#39374d','#d97d9b'][i%3])).join(''))}</g><g transform="translate(95 18) scale(.9)">${make('#3b5366','#233142','15,70 34,17 84,25 100,74 65,101 28,100',Array.from({length:18},(_,i)=>r(25+(i*19)%65,32+(i*29)%60,1+(i%2),'#899ba4')).join(''))}</g>`;}else if(kind===1){svg=make('#4e6542','#354238','10,79 27,25 76,10 116,42 99,101 34,111',Array.from({length:32},(_,i)=>r(24+(i*17)%78,30+(i*31)%65,3+(i%4),['#a1b45b','#253b34','#bfd476','#c2a660'][i%4])).join(''));}else if(kind===2){svg=`<defs><linearGradient id="metalL" x1="0" x2="1"><stop stop-color="#ed871d"/><stop offset=".48" stop-color="#fff2a1"/><stop offset="1" stop-color="#f0ab28"/></linearGradient></defs><path d="M10 79Q29 40 60 51T114 26T184 62L176 102Q108 110 55 108Z" fill="url(#metalL)" stroke="#e6a121" stroke-width="4"/><path d="M22 77Q48 55 79 73T156 67" fill="none" stroke="#ffec9a" stroke-width="9" opacity=".7"/>`;}else{svg=make('#ad704c','#704b42','27,95 28,25 94,8 147,42 161,98 89,115',Array.from({length:17},(_,i)=>r(40+(i*31)%108,29+(i*13)%74,2+(i%3),['#f4cf82','#573f41','#cf9862'][i%3])).join(''));}q('#rockSvg').innerHTML=svg;}
-function show(i){opened=true;sel=i;q('#board').classList.add('opened');qa('.pick button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));q('#partTitle').textContent=d[i].name;q('#emoji').textContent=d[i].emoji;q('#partDesc').textContent=d[i].text;q('#rockText').innerHTML=d[i].sample+'<small>放大的材料示意图</small>';q('#bottomnote').textContent=d[i].note;q('#guide').textContent='👆 点下面的颜色，换一层看看';q('#next').classList.add('is-open');q('#next').textContent=i===3?'🔁 从地壳再探一次':'👇 再往地球里面走';rocks(d[i].kind)}
-q('#next').addEventListener('click',()=>show(opened?(sel+1)%4:0));qa('.pick button').forEach(btn=>btn.addEventListener('click',()=>show(Number(btn.dataset.id))));qa('#slice .layer').forEach(el=>el.addEventListener('click',()=>show(Number(el.dataset.l))));document.addEventListener('dblclick',e=>e.preventDefault());rocks(0);
+function show(i){opened=true;sel=i;q('#board').classList.add('opened');qa('.pick button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));q('#partTitle').textContent=d[i].name;q('#emoji').textContent=d[i].emoji;q('#partDesc').textContent=d[i].text;q('#rockText').innerHTML=d[i].sample+'<small>放大的材料示意图</small>';q('#bottomnote').textContent=d[i].note;q('#guide').textContent='✨ 发光的就是现在选中的岩层';markLayer(i);q('#next').classList.add('is-open');q('#next').textContent=i===3?'🔁 从地壳再探一次':'👇 再往地球里面走';rocks(d[i].kind);speakSelected()}
+q('#next').addEventListener('click',()=>show(opened?(sel+1)%4:0));qa('.pick button').forEach(btn=>btn.addEventListener('click',()=>show(Number(btn.dataset.id))));qa('#slice .layer').forEach(el=>el.addEventListener('click',()=>show(Number(el.dataset.l))));q('#voiceToggle').addEventListener('click',()=>{
+ if(!canSpeak)return;
+ voiceOn=!voiceOn;
+ updateVoiceUi();
+ if(voiceOn)speakSelected();else stopTalking();
+});
+q('#voiceReplay').addEventListener('click',()=>{
+ if(!canSpeak)return;
+ if(!voiceOn){voiceOn=true;updateVoiceUi();}
+ speakSelected();
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopTalking();});
+window.addEventListener('pagehide',stopTalking);
+document.addEventListener('dblclick',e=>e.preventDefault());
+updateVoiceUi();rocks(0);
 })();
 </script></body></html>
