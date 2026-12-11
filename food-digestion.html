@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#fff4dc">
+<title>伊恩的科学游乐园 · 食物去旅行</title>
+<link rel="stylesheet" href="./kids.css">
+<style>
+:root{--bg:#fffaf1;--ink:#324867;--soft:#6b7b92;--card:#ffffff;--shadow:0 8px 0 #0000000a,0 20px 40px #738bc21a;--accent:#ffb34d;--green:#69c36b;--pink:#ff91a5;--blue:#8ecfff;--brown:#9c6d52}
+*{box-sizing:border-box} html,body{margin:0;background:linear-gradient(180deg,#fffaf1,#fff3de);color:var(--ink);font-family:"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-user-select:none;user-select:none;touch-action:manipulation} body{min-height:100svh;overflow-x:hidden} button{font:inherit} a{text-decoration:none;color:inherit}
+.page{max-width:1160px;margin:auto;padding:16px 14px 28px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.back{background:#fff;border-radius:999px;padding:10px 14px;font-weight:900;box-shadow:var(--shadow)}
+.prize{background:#fff;padding:10px 14px;border-radius:18px;font-weight:900;box-shadow:var(--shadow);white-space:nowrap}
+.hero{background:linear-gradient(135deg,#ffe3b8,#ffd6cf);border-radius:28px;padding:18px 18px 14px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero h1{margin:0;font-size:clamp(26px,4vw,42px);letter-spacing:-1px}.hero p{margin:6px 0 0;color:#6f5b4a;font-size:15px;font-weight:800;max-width:780px}.hero-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.badge{background:#ffffffbf;border-radius:999px;padding:8px 12px;font-size:13px;font-weight:900}
+.layout{display:grid;grid-template-columns:320px minmax(0,1fr);gap:14px;margin-top:14px;align-items:start}
+.panel,.play{background:var(--card);border-radius:26px;box-shadow:var(--shadow)}
+.panel{padding:16px;display:flex;flex-direction:column;gap:12px}.play{padding:14px}
+.sectiontitle{font-weight:1000;font-size:18px;margin:0 0 4px}.small{font-size:13px;color:var(--soft);font-weight:800;line-height:1.5}
+.foods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.food{background:#fff8ef;border:3px solid transparent;border-radius:20px;padding:10px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;touch-action:none;cursor:grab;box-shadow:0 4px 0 #00000009}.food.active{border-color:#ffb965;transform:scale(1.03)}.food .icon{font-size:34px}.food .name{font-size:14px;font-weight:1000}.food .tip{font-size:11px;color:var(--soft);font-weight:800;text-align:center;line-height:1.35}
+.ctrls{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ctrls button,.singleBtn,.toggleBtn,.helperBtn{border:none;border-radius:18px;padding:12px 10px;background:#eef4ff;color:#34527a;font-weight:1000;box-shadow:0 4px 0 #0000000a}.helperBtn{background:#fff2ce;color:#7a5c1c}.toggleRow{display:flex;gap:8px;flex-wrap:wrap}.toggleBtn.on{background:#d8ffe0;color:#24653b}.toggleBtn.off{background:#ffe0d9;color:#8a473d}.singleBtn{background:#ffe9b8;color:#7a571a;width:100%}
+.progress{height:14px;background:#eef2f7;border-radius:999px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,#91d6ff,#6ecb79);transition:width .4s ease}
+.world{position:relative;height:clamp(560px,72vh,760px);background:linear-gradient(180deg,#dbf4ff 0%,#f5fbff 38%,#fff9f1 38%,#fff4df 100%);border-radius:22px;overflow:hidden;touch-action:none}
+.skySticker{position:absolute;right:20px;top:12px;font-size:56px;opacity:.16}
+.counter{position:absolute;left:12px;top:12px;background:#fff;border-radius:999px;padding:8px 12px;font-size:13px;font-weight:900;box-shadow:var(--shadow);z-index:15}
+.message{position:absolute;left:50%;transform:translateX(-50%);top:10px;background:#fff;border-radius:20px;padding:10px 16px;box-shadow:var(--shadow);font-size:14px;font-weight:900;z-index:18;max-width:min(92%,650px);text-align:center}
+.body-wrap{position:absolute;inset:64px 14px 16px 14px;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:14px;align-items:stretch}
+.scene{position:relative;background:#fffdf7;border-radius:22px;overflow:hidden;border:2px dashed #ffd9aa}
+.infoCard{background:#f6fbff;border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.kidArea{position:absolute;inset:0}
+.mouthTarget{position:absolute;left:112px;top:38px;width:84px;height:58px;border-radius:999px;background:#ffc3b8;border:4px dashed #e06c66;display:grid;place-items:center;z-index:6;transition:transform .18s,box-shadow .18s}.mouthTarget.highlight{box-shadow:0 0 0 8px #ffe7b2;transform:scale(1.05)}.mouthTarget .lip{width:56px;height:24px;border-radius:999px;background:#e45d68;position:relative}.mouthTarget .lip:after{content:'';position:absolute;left:4px;right:4px;top:7px;height:9px;border-radius:999px;background:#84273d}
+.head{position:absolute;left:26px;top:22px;width:190px;height:190px;border-radius:48% 52% 47% 53%/46% 42% 58% 54%;background:#ffdcb8;box-shadow:inset -10px -15px 0 #f4c398}.eye{position:absolute;width:14px;height:18px;border-radius:50%;background:#324867;top:72px}.eye.left{left:46px}.eye.right{left:92px}.cheek{position:absolute;width:24px;height:14px;border-radius:50%;background:#ffb4b2;top:108px;opacity:.7}.cheek.left{left:25px}.cheek.right{left:118px}.esophagus{position:absolute;left:136px;top:96px;width:16px;height:128px;background:linear-gradient(180deg,#f3a69f,#d7827a);border-radius:12px;z-index:1}.stomach{position:absolute;left:96px;top:210px;width:130px;height:120px;background:linear-gradient(135deg,#f8ab78,#ea7e64);border-radius:42% 58% 60% 44%/42% 45% 55% 58%;transform:rotate(7deg);box-shadow:inset -10px -12px 0 #00000010;z-index:1}.stomachLabel{position:absolute;left:78px;top:334px;font-size:13px;font-weight:1000;color:#9b594d;background:#fff;padding:6px 10px;border-radius:999px;box-shadow:0 4px 0 #00000008}
+.track{position:absolute;left:178px;top:250px;width:calc(100% - 232px);height:190px;border:4px dashed #bde7ff;border-radius:34px;background:#f5fdff}.trackLabel{position:absolute;left:210px;top:224px;font-size:13px;font-weight:1000;color:#4f7595;background:#fff;padding:6px 10px;border-radius:999px;box-shadow:0 4px 0 #00000008}
+.bodyNode{position:absolute;display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:8px 12px;box-shadow:0 6px 0 #00000009;font-weight:1000;font-size:13px}.bodyNode.brain{right:44px;top:56px}.bodyNode.muscle{right:44px;top:165px}.bodyNode.bone{right:52px;top:275px}.bodyNode.tummy{right:24px;top:385px}.nodeBadge{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:18px}.brain .nodeBadge{background:#efe2ff}.muscle .nodeBadge{background:#ffe0dd}.bone .nodeBadge{background:#e6f4ff}.tummy .nodeBadge{background:#fff1cd}
+.dropFood{position:absolute;width:58px;height:58px;border-radius:16px;background:#fff;display:grid;place-items:center;font-size:34px;box-shadow:0 8px 16px #0000001a;z-index:12;pointer-events:none;transition:opacity .25s}
+.chewFood{position:absolute;left:124px;top:48px;width:54px;height:54px;display:none;place-items:center;font-size:34px;z-index:12;animation:chew .6s ease-in-out infinite alternate}
+.biteCrumbs{position:absolute;left:110px;top:90px;width:90px;height:30px;pointer-events:none;z-index:12}
+.crumb{position:absolute;width:10px;height:10px;border-radius:50%;background:#ffd267;opacity:0;animation:crumb .8s ease-out forwards}
+.gulp{position:absolute;left:132px;top:98px;width:24px;height:24px;border-radius:50%;background:#fff4b7;display:none;z-index:11;box-shadow:0 0 0 6px #fff7cc88}
+.helper{position:absolute;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff 0 15%,#ffd46d 18%,#ffb449 90%);display:grid;place-items:center;font-size:22px;box-shadow:0 8px 18px #00000015;z-index:13;transition:transform .2s}.helper:after{content:'✨';position:absolute;right:-5px;top:-8px;font-size:18px}.helper .miniFood{position:absolute;bottom:6px;right:8px;font-size:14px}
+.wiggleFx{animation:wiggle .3s linear infinite}.shakeScene{animation:shake .35s linear infinite}
+.infoTop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.foodShow{display:flex;align-items:center;gap:10px;background:#fff8ef;border-radius:18px;padding:10px}.foodShow .big{font-size:34px}.foodShow .txt{min-width:0}.foodShow .title{font-size:18px;font-weight:1000}.foodShow .desc{font-size:13px;font-weight:800;color:var(--soft);line-height:1.5}
+.helpBox{background:#eef9ff;border-radius:18px;padding:12px}.helpBox h3,.story h3{margin:0 0 6px;font-size:15px;font-weight:1000}.helpBox p,.story p{margin:0;color:var(--soft);font-size:13px;line-height:1.6;font-weight:800}
+.story{background:#fff3df;border-radius:18px;padding:12px}
+.status{display:flex;gap:8px;flex-wrap:wrap}.pill{background:#fff;border-radius:999px;padding:7px 10px;font-size:12px;font-weight:1000;box-shadow:0 3px 0 #00000008}.pill.good{background:#dff8e1;color:#1f7033}.pill.warn{background:#ffe0d9;color:#95453f}
+.celebrate{position:absolute;inset:0;display:none;place-items:center;background:#ffffffc7;backdrop-filter:blur(2px);z-index:22}.celebrateCard{background:#fff;border-radius:26px;padding:18px 18px 16px;box-shadow:var(--shadow);text-align:center;max-width:320px}.celebrateCard h2{margin:0 0 6px;font-size:28px}.celebrateCard p{margin:0 0 12px;font-size:14px;color:var(--soft);font-weight:800;line-height:1.6}
+.confetti{position:absolute;width:10px;height:16px;border-radius:4px;animation:fall 1.8s linear forwards}
+.floatTip{position:absolute;right:16px;bottom:12px;background:#fff;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:900;box-shadow:var(--shadow)}
+@keyframes chew{from{transform:translateY(-2px) rotate(-6deg)}to{transform:translateY(2px) rotate(6deg)}} @keyframes crumb{0%{transform:translate(0,0) scale(.6);opacity:0}30%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.1);opacity:0}} @keyframes wiggle{0%{transform:rotate(-8deg)}100%{transform:rotate(8deg)}} @keyframes shake{0%,100%{transform:translate(0)}25%{transform:translate(2px,-1px)}75%{transform:translate(-2px,1px)}} @keyframes fall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(280px) rotate(540deg);opacity:0}} 
+@media (max-width:980px){.layout{grid-template-columns:1fr}.panel{order:2}.body-wrap{grid-template-columns:1fr}.infoCard{min-height:220px}.scene{min-height:480px}.track{left:36px;top:338px;width:calc(100% - 70px);height:130px}.trackLabel{left:45px;top:310px}.bodyNode.brain{right:18px;top:20px}.bodyNode.muscle{right:18px;top:95px}.bodyNode.bone{right:18px;top:170px}.bodyNode.tummy{right:18px;top:245px}.stomachLabel{top:332px}}
+@media (max-width:640px){.page{padding:12px 10px 26px}.hero{border-radius:22px;padding:16px 14px}.body-wrap{inset:58px 8px 8px 8px}.scene{min-height:458px}.head{left:14px;top:20px;width:156px;height:156px}.eye.left{left:36px;top:60px}.eye.right{left:74px;top:60px}.cheek.left{left:16px;top:94px}.cheek.right{left:101px;top:94px}.mouthTarget{left:92px;top:34px;width:72px;height:50px}.mouthTarget .lip{width:48px}.esophagus{left:114px;top:88px;height:106px}.stomach{left:76px;top:182px;width:110px;height:105px}.stomachLabel{left:58px;top:292px}.track{left:18px;top:308px;width:calc(100% - 36px);height:132px}.trackLabel{left:28px;top:280px}.bodyNode{padding:7px 8px;font-size:11px;gap:6px}.nodeBadge{width:28px;height:28px;font-size:16px}.bodyNode.brain{right:8px;top:18px}.bodyNode.muscle{right:8px;top:80px}.bodyNode.bone{right:8px;top:142px}.bodyNode.tummy{right:8px;top:204px}.counter{font-size:12px;padding:6px 10px}.message{font-size:12px;padding:9px 12px}.floatTip{font-size:11px;padding:7px 10px}.foods{grid-template-columns:repeat(3,minmax(0,1fr))}.food .icon{font-size:28px}.food .name{font-size:12px}.food .tip{display:none}.ctrls{grid-template-columns:1fr}.panel{padding:13px}.play{padding:10px}}
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="topbar">
+    <a class="back" href="./index.html">← 回游乐园</a>
+    <div class="prize" id="stars">⭐ 0 个发现</div>
+  </div>
+  <section class="hero">
+    <h1>🍽️ 食物去旅行</h1>
+    <p>把食物拖给嘴巴，看看它怎样被咀嚼、滑进胃里，再由胃里的小精灵把营养搬到全身！</p>
+    <div class="hero-badges">
+      <span class="badge">👄 先咀嚼</span>
+      <span class="badge">🫃 再进胃里</span>
+      <span class="badge">✨ 小精灵搬营养</span>
+      <span class="badge">🪑 吃饭要坐稳</span>
+    </div>
+  </section>
+
+  <section class="layout">
+    <aside class="panel">
+      <div>
+        <div class="sectiontitle">1. 选一种食物</div>
+        <div class="small">把喜欢的食物拖到嘴巴。先从西兰花开始也很棒哦！</div>
+      </div>
+      <div class="foods" id="foods"></div>
+      <div>
+        <div class="sectiontitle">2. 吃饭的时候</div>
+        <div class="toggleRow">
+          <button id="steadyBtn" class="toggleBtn on">🪑 坐稳吃饭</button>
+          <button id="wiggleBtn" class="toggleBtn off">🌀 扭来扭去</button>
+        </div>
+        <div class="small" id="postureTip">坐稳一点，小精灵搬运更顺利。</div>
+      </div>
+      <div>
+        <div class="sectiontitle">3. 听听讲解</div>
+        <div class="ctrls">
+          <button id="voiceBtn">🔊 自动朗读：开</button>
+          <button id="repeatBtn">🔁 再听一遍</button>
+        </div>
+      </div>
+      <button class="singleBtn" id="resetBtn">🧼 清空，再吃一次</button>
+      <div>
+        <div class="sectiontitle">今天的小任务</div>
+        <div class="progress"><div class="bar" id="bar"></div></div>
+        <div class="small" id="taskText">拖一种食物到嘴巴，开始小实验。</div>
+      </div>
+    </aside>
+
+    <section class="play">
+      <div class="world" id="world">
+        <div class="skySticker">☁️</div>
+        <div class="counter" id="counter">已尝试：0 种食物</div>
+        <div class="message" id="message">先选一种食物，拖到嘴巴里面吧！</div>
+        <div class="body-wrap">
+          <div class="scene" id="scene">
+            <div class="kidArea" id="kidArea">
+              <div class="head">
+                <div class="eye left"></div><div class="eye right"></div>
+                <div class="cheek left"></div><div class="cheek right"></div>
+              </div>
+              <div class="mouthTarget" id="mouthTarget"><div class="lip"></div></div>
+              <div class="esophagus"></div>
+              <div class="stomach"></div>
+              <div class="stomachLabel">胃和小精灵的家</div>
+              <div class="track"></div>
+              <div class="trackLabel">营养去旅行的路线</div>
+              <div class="chewFood" id="chewFood">🥦</div>
+              <div class="biteCrumbs" id="biteCrumbs"></div>
+              <div class="gulp" id="gulp"></div>
+              <div class="bodyNode brain"><span class="nodeBadge">🧠</span><span>大脑</span></div>
+              <div class="bodyNode muscle"><span class="nodeBadge">💪</span><span>肌肉</span></div>
+              <div class="bodyNode bone"><span class="nodeBadge">🦴</span><span>骨头</span></div>
+              <div class="bodyNode tummy"><span class="nodeBadge">❤️</span><span>身体有力气</span></div>
+            </div>
+          </div>
+          <aside class="infoCard">
+            <div class="infoTop">
+              <div class="sectiontitle">食物在帮谁？</div>
+              <button class="helperBtn" id="storyBtn">📖 爸爸讲解</button>
+            </div>
+            <div class="foodShow" id="foodShow">
+              <div class="big" id="foodBig">🥦</div>
+              <div class="txt">
+                <div class="title" id="foodTitle">西兰花</div>
+                <div class="desc" id="foodDesc">里面有很多小帮手，能帮助身体长大，也是在练习吃青菜哦！</div>
+              </div>
+            </div>
+            <div class="status" id="statusRow">
+              <span class="pill good">👄 咀嚼很重要</span>
+              <span class="pill good">🫶 小口慢慢吃</span>
+              <span class="pill warn">🌀 乱动会变慢</span>
+            </div>
+            <div class="helpBox">
+              <h3 id="helperTitle">小精灵提示</h3>
+              <p id="helperText">选好食物后，小精灵会等在胃里，准备把营养搬到全身。</p>
+            </div>
+            <div class="story" id="storyBox">
+              <h3>伊恩现在会看到什么？</h3>
+              <p id="storyText">把食物拖给嘴巴，嘴巴会嚼一嚼，食物会通过食道来到胃里。胃里的小精灵把营养搬到全身，所以吃饭的时候坐稳一点，会更容易帮助身体吸收营养。</p>
+            </div>
+          </aside>
+        </div>
+        <div class="celebrate" id="celebrate">
+          <div class="celebrateCard">
+            <h2 id="celeTitle">太棒啦！</h2>
+            <p id="celeText">小精灵已经把营养送到了全身。</p>
+            <button class="singleBtn" id="againBtn">再吃一种 ▶</button>
+          </div>
+        </div>
+        <div class="floatTip">拖食物到👄嘴巴，或轻点食物自动喂给嘴巴</div>
+      </div>
+    </section>
+  </section>
+</main>
+<script>
+const foods=[
+  {id:'broccoli',name:'西兰花',icon:'🥦',hint:'练习吃青菜',desc:'西兰花像绿色小树，里面有帮助身体长大的营养小帮手，也是在练习爱上青菜哦！',helper:'绿色蔬菜里的小帮手会去帮助身体更有精神，也能让肚子更开心。',story:'伊恩尝试过西兰花啦！把西兰花慢慢嚼碎，小精灵就更容易把里面的营养搬到身体各处。',targets:['身体有精神','肚子舒服','一起练习吃青菜'],color:'#c8f0bd'},
+  {id:'egg',name:'鸡蛋',icon:'🥚',hint:'帮助长身体',desc:'鸡蛋里有帮助身体长大的营养，可以帮助肌肉和身体修修补补。',helper:'鸡蛋的小营养帮手喜欢去帮助肌肉和身体长大。',story:'鸡蛋在嘴巴里要先嚼一嚼，到了胃里，小精灵会把好东西送给身体。',targets:['肌肉更有力','身体长大','修修补补'],color:'#fff0bd'},
+  {id:'fish',name:'小鱼',icon:'🐟',hint:'帮大脑和眼睛',desc:'鱼里有帮助大脑和眼睛的营养，吃一点点，身体会更聪明有精神。',helper:'鱼的小营养帮手喜欢游到大脑和眼睛附近去帮忙。',story:'小鱼到了胃里，小精灵会把它的营养送去帮助大脑和眼睛。',targets:['大脑更清醒','眼睛亮亮','身体有劲'],color:'#d7f4ff'},
+  {id:'rice',name:'米饭',icon:'🍚',hint:'给身体能量',desc:'米饭会变成身体喜欢的能量，让跑步、跳跃和玩耍更有力气。',helper:'米饭的小营养帮手最爱去给身体送能量。',story:'米饭慢慢嚼，变得细细的，小精灵就能更快把能量送出去。',targets:['跑跳有力气','肚子暖暖','继续玩耍'],color:'#f3efe5'},
+  {id:'apple',name:'苹果',icon:'🍎',hint:'清爽又有营养',desc:'苹果甜甜脆脆，里面有帮助身体的小帮手，让身体更舒服。',helper:'苹果的小营养帮手会让身体觉得清清爽爽。',story:'苹果在嘴巴里嚼得脆脆的，再滑到胃里，小精灵就能来搬水果营养啦。',targets:['身体清爽','肚子舒服','练习咀嚼'],color:'#ffd6d2'},
+  {id:'carrot',name:'胡萝卜',icon:'🥕',hint:'帮眼睛看东西',desc:'胡萝卜是橙色小帮手，常常被说成有助于眼睛看东西。',helper:'胡萝卜的小营养帮手会开开心心去帮助眼睛和身体。',story:'把胡萝卜嚼细一点，小精灵就能把橙色营养送出去。',targets:['眼睛亮亮','身体长大','勇敢尝新'],color:'#ffe0bb'}
+];
+const state={current:foods[0],voice:true,lastSpeech:'',tried:new Set(),steady:true,busy:false,step:0,completedOnce:false};
+const $=s=>document.querySelector(s); const scene=$('#scene'); const world=$('#world');
+const mouth=$('#mouthTarget'); const message=$('#message'); const foodShow=$('#foodShow'); const foodBig=$('#foodBig'); const foodTitle=$('#foodTitle'); const foodDesc=$('#foodDesc');
+const helperTitle=$('#helperTitle'); const helperText=$('#helperText'); const storyText=$('#storyText'); const counter=$('#counter'); const bar=$('#bar'); const taskText=$('#taskText'); const stars=$('#stars'); const postureTip=$('#postureTip'); const celebrate=$('#celebrate');
+const voiceBtn=$('#voiceBtn'); const repeatBtn=$('#repeatBtn'); const steadyBtn=$('#steadyBtn'); const wiggleBtn=$('#wiggleBtn'); const biteCrumbs=$('#biteCrumbs'); const chewFood=$('#chewFood'); const gulp=$('#gulp');
+function loadStars(){try{stars.textContent='⭐ '+Number(localStorage.getItem('zz_stars')||'0')+' 个发现'}catch{stars.textContent='⭐ 我的发现'}} loadStars();
+function addStars(n=1){try{const v=Number(localStorage.getItem('zz_stars')||'0')+n; localStorage.setItem('zz_stars',v); loadStars();}catch{}}
+function speak(text){state.lastSpeech=text; if(!state.voice || !('speechSynthesis' in window)) return; window.speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text); u.lang='zh-CN'; u.rate=.95; u.pitch=1.08; window.speechSynthesis.speak(u)}
+function stopVoice(){if('speechSynthesis' in window) window.speechSynthesis.cancel()}
+window.addEventListener('beforeunload',stopVoice);
+voiceBtn.addEventListener('click',()=>{state.voice=!state.voice; voiceBtn.textContent='🔊 自动朗读：'+(state.voice?'开':'关'); if(state.voice && state.lastSpeech) speak(state.lastSpeech); else stopVoice();});
+repeatBtn.addEventListener('click',()=> state.lastSpeech && speak(state.lastSpeech));
+function setFood(food){state.current=food; document.querySelectorAll('.food').forEach(el=>el.classList.toggle('active',el.dataset.id===food.id)); foodBig.textContent=food.icon; foodTitle.textContent=food.name; foodDesc.textContent=food.desc; helperText.textContent=food.helper; storyText.textContent=food.story+' '+(state.steady?'坐稳吃饭，小精灵搬得更稳。':'如果边吃边扭来扭去，小精灵会被晃得搬慢一点。'); message.textContent='把'+food.name+'拖到嘴巴里，看看它去旅行。'; helperTitle.textContent='小精灵和'+food.name; taskText.textContent='把“'+food.name+'”拖给嘴巴。'; speak(food.name+'准备出发啦。把它拖到嘴巴，嘴巴会先咀嚼，再送去胃里。');}
+function renderFoods(){const box=$('#foods'); box.innerHTML=''; foods.forEach(food=>{const el=document.createElement('button'); el.className='food'; el.dataset.id=food.id; el.innerHTML=`<div class="icon">${food.icon}</div><div class="name">${food.name}</div><div class="tip">${food.hint}</div>`; el.addEventListener('click',()=>{setFood(food); autoFeedFromButton(el,food);}); makeDraggable(el,food); box.appendChild(el);});}
+function makeDraggable(el,food){let dragging=false,ghost=null,offX=0,offY=0; const end=(e)=>{if(!dragging) return; dragging=false; if(ghost){const rect=mouth.getBoundingClientRect(); const pt=getPoint(e); const inside=pt.x>=rect.left&&pt.x<=rect.right&&pt.y>=rect.top&&pt.y<=rect.bottom; if(inside){ghost.style.transition='all .2s ease'; ghost.style.left=(rect.left-world.getBoundingClientRect().left+10)+'px'; ghost.style.top=(rect.top-world.getBoundingClientRect().top+2)+'px'; setTimeout(()=>{ghost.remove(); startJourney(food);},180);} else ghost.remove();} el.classList.remove('active'); mouth.classList.remove('highlight'); window.removeEventListener('pointermove',move); window.removeEventListener('pointerup',end); window.removeEventListener('pointercancel',end);} ;
+ const move=(e)=>{if(!dragging||!ghost) return; const wp=world.getBoundingClientRect(); const pt=getPoint(e); ghost.style.left=(pt.x-wp.left-offX)+'px'; ghost.style.top=(pt.y-wp.top-offY)+'px'; const mr=mouth.getBoundingClientRect(); mouth.classList.toggle('highlight',pt.x>=mr.left&&pt.x<=mr.right&&pt.y>=mr.top&&pt.y<=mr.bottom)};
+ el.addEventListener('pointerdown',e=>{e.preventDefault(); setFood(food); dragging=true; el.classList.add('active'); const wp=world.getBoundingClientRect(); ghost=document.createElement('div'); ghost.className='dropFood'; ghost.textContent=food.icon; world.appendChild(ghost); const pt=getPoint(e); offX=26; offY=26; ghost.style.left=(pt.x-wp.left-offX)+'px'; ghost.style.top=(pt.y-wp.top-offY)+'px'; window.addEventListener('pointermove',move); window.addEventListener('pointerup',end); window.addEventListener('pointercancel',end);});}
+function getPoint(e){if(e.changedTouches&&e.changedTouches[0]) return {x:e.changedTouches[0].clientX,y:e.changedTouches[0].clientY}; return {x:e.clientX,y:e.clientY};}
+function autoFeedFromButton(el,food){if(state.busy) return; const rect=el.getBoundingClientRect(), wp=world.getBoundingClientRect(), mr=mouth.getBoundingClientRect(); const ghost=document.createElement('div'); ghost.className='dropFood'; ghost.textContent=food.icon; world.appendChild(ghost); ghost.style.left=(rect.left-wp.left)+'px'; ghost.style.top=(Math.max(rect.top-wp.top,10))+'px'; requestAnimationFrame(()=>{ghost.style.transition='all .55s cubic-bezier(.2,.8,.25,1)'; ghost.style.left=(mr.left-wp.left+10)+'px'; ghost.style.top=(mr.top-wp.top+2)+'px'; mouth.classList.add('highlight');}); setTimeout(()=>{mouth.classList.remove('highlight'); ghost.remove(); startJourney(food);},620)}
+function crumbs(){biteCrumbs.innerHTML=''; for(let i=0;i<7;i++){const c=document.createElement('div'); c.className='crumb'; c.style.left=(30+Math.random()*30)+'px'; c.style.top=(8+Math.random()*8)+'px'; c.style.background=i%2? '#ffcf66':'#ffdba3'; c.style.setProperty('--dx',(Math.random()*50-25)+'px'); c.style.setProperty('--dy',(Math.random()*18-9)+'px'); c.style.animationDelay=(i*0.06)+'s'; biteCrumbs.appendChild(c);} }
+function updateProgress(v,text){bar.style.width=v+'%'; taskText.textContent=text}
+function setPosture(steady){state.steady=steady; steadyBtn.className='toggleBtn '+(steady?'on':'off'); wiggleBtn.className='toggleBtn '+(!steady?'on':'off'); postureTip.textContent=steady?'坐稳一点，小精灵搬运更顺利。':'哎呀，扭来扭去会让小精灵搬得慢一点。'; storyText.textContent=state.current.story+' '+(steady?'坐稳吃饭，小精灵搬得更稳。':'如果边吃边扭来扭去，小精灵会被晃得搬慢一点。'); if(!state.busy) speak(steady?'坐稳吃饭，小精灵搬得更顺利。':'吃饭的时候身体不要动来动去，不然小精灵搬营养会更慢。');}
+steadyBtn.onclick=()=>setPosture(true); wiggleBtn.onclick=()=>setPosture(false);
+$('#resetBtn').onclick=()=>resetScene(true); $('#againBtn').onclick=()=>{celebrate.style.display='none'; resetScene(false); message.textContent='再选一种食物，继续去旅行吧！'; speak('准备再吃一种食物吧。');};
+$('#storyBtn').onclick=()=>{const t='食物先在嘴巴里被牙齿嚼一嚼，再顺着食道来到胃里。胃会把食物变得更细，小精灵就把营养送到全身。吃饭坐稳一点，会更方便小精灵工作哦。'; helperTitle.textContent='爸爸讲解'; helperText.textContent=t; speak(t);};
+function resetScene(full){state.busy=false; chewFood.style.display='none'; gulp.style.display='none'; document.querySelectorAll('.helper,.dropFood,.confetti').forEach(el=>el.remove()); $('#kidArea').classList.remove('shakeScene'); mouth.classList.remove('highlight'); updateProgress(0,'拖一种食物到嘴巴，开始小实验。'); if(full){message.textContent='先选一种食物，拖到嘴巴里面吧！'; speak('先选一种食物，拖到嘴巴里面吧。');} helperTitle.textContent='小精灵提示'; helperText.textContent='选好食物后，小精灵会等在胃里，准备把营养搬到全身。';}
+function startJourney(food){if(state.busy) return; state.busy=true; state.tried.add(food.id); counter.textContent='已尝试：'+state.tried.size+' 种食物'; setFood(food); message.textContent='啊呜！'+food.name+'进嘴巴啦，先嚼一嚼。'; updateProgress(18,'正在咀嚼 '+food.name+' …'); chewFood.textContent=food.icon; chewFood.style.display='grid'; crumbs(); speak('啊呜。'+food.name+'先在嘴巴里慢慢咀嚼，嚼碎一点，小精灵更容易搬运。');
+ setTimeout(()=>{message.textContent='咕噜一下，食物顺着食道滑进胃里。'; gulp.style.display='block'; chewFood.style.display='none'; updateProgress(38,'顺着食道，去胃里啦。'); animateGulp(food); speak(food.name+'顺着食道来到胃里啦。');},1500);
+}
+function animateGulp(food){const startY=96; const endY=248; const steps=22; let step=0; gulp.style.display='block'; gulp.style.top=startY+'px'; gulp.style.left='128px'; const iv=setInterval(()=>{step++; const y=startY+(endY-startY)*(step/steps); gulp.style.top=y+'px'; if(step>=steps){clearInterval(iv); gulp.style.display='none'; intoStomach(food)}},28)}
+function intoStomach(food){message.textContent='到胃里啦！胃里的小精灵开始搬营养。'; helperTitle.textContent='胃里的小精灵'; helperText.textContent=food.helper; updateProgress(58,'胃里的小精灵在工作。'); speak(food.name+'到了胃里。胃里的小精灵把营养整理好，准备送去全身。'); setTimeout(()=>spawnHelpers(food),550)}
+function spawnHelpers(food){const targets=[{x:getX('.brain'),y:getY('.brain'),label:'大脑',text:food.targets[0]||'帮助大脑'},{x:getX('.muscle'),y:getY('.muscle'),label:'肌肉',text:food.targets[1]||'帮助肌肉'},{x:getX('.bone'),y:getY('.bone'),label:'骨头',text:food.targets[2]||'帮助骨头'}]; let done=0; const steady=state.steady; message.textContent=steady?'小精灵出发啦！营养正去帮助身体。':'哎呀，身体扭来扭去，小精灵搬得慢了一点。'; if(!steady) $('#kidArea').classList.add('shakeScene'); updateProgress(72,steady?'营养正送往全身。':'乱动中，小精灵搬得慢了一点。'); speak(steady?'小精灵出发啦。营养要去帮助全身。':'如果吃饭时扭来扭去，小精灵就会搬得慢一点。');
+ targets.forEach((t,i)=>{const h=document.createElement('div'); h.className='helper'+(steady?'':' wiggleFx'); h.innerHTML='🧚<span class="miniFood">'+food.icon+'</span>'; h.style.left='120px'; h.style.top='246px'; scene.appendChild(h); const duration=(steady?1350:2400)+i*260; setTimeout(()=>{h.style.transition=`left ${duration}ms cubic-bezier(.2,.82,.2,1), top ${duration}ms cubic-bezier(.2,.82,.2,1)`; h.style.left=t.x+'px'; h.style.top=t.y+'px';},60+i*80); setTimeout(()=>{done++; flashNode(i); if(done===targets.length) finishJourney(food,steady);},duration+130+i*80);});
+}
+function flashNode(i){const cls=['.brain','.muscle','.bone'][i]; const n=document.querySelector(cls); if(!n) return; n.style.transform='scale(1.08)'; n.style.transition='transform .18s'; setTimeout(()=>n.style.transform='scale(1)',260)}
+function getX(sel){const sceneRect=scene.getBoundingClientRect(); const r=document.querySelector(sel).getBoundingClientRect(); return r.left-sceneRect.left+10}
+function getY(sel){const sceneRect=scene.getBoundingClientRect(); const r=document.querySelector(sel).getBoundingClientRect(); return r.top-sceneRect.top+8}
+function finishJourney(food,steady){$('#kidArea').classList.remove('shakeScene'); document.querySelectorAll('.helper').forEach((h,i)=>setTimeout(()=>h.remove(),600+i*120)); updateProgress(100,'完成！'+food.name+'已经帮助了身体。'); message.textContent=steady?food.name+'的营养顺顺利利送到了全身！':'虽然送到了全身，可是乱动让搬运变慢啦。'; const goodText=steady?'吃饭时坐稳一点，小精灵搬得更顺。':'记住哦，吃饭时身体不要动来动去，会影响小精灵搬运。'; helperTitle.textContent='这次学到了'; helperText.textContent=food.name+'对身体的帮助：'+food.targets.join('、')+'。'+goodText; state.busy=false; if(!state.completedOnce){state.completedOnce=true; addStars(1);} createConfetti(); $('#celeTitle').textContent=food.name+'旅行完成！'; $('#celeText').textContent=food.desc+' '+goodText; celebrate.style.display='grid'; speak(food.name+'的营养已经送到了全身。'+goodText);}
+function createConfetti(){for(let i=0;i<18;i++){const c=document.createElement('div'); c.className='confetti'; c.style.left=(18+Math.random()*64)+'%'; c.style.top='-20px'; c.style.background=['#ffb74d','#7fd17f','#7acfff','#ff8ca6','#ffd86a'][i%5]; c.style.animationDelay=(Math.random()*.2)+'s'; world.appendChild(c); setTimeout(()=>c.remove(),2000)}}
+renderFoods(); setFood(foods[0]); setPosture(true); resetScene(false);
+if('ontouchstart' in window){document.addEventListener('gesturestart',e=>e.preventDefault()); document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});}
+</script>
+</body>
+</html>
