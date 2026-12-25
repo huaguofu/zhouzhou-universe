@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#eff7ed">
+<title>齿轮小车库 · 伊恩的科学游乐园</title>
+<style>
+:root{color-scheme:light;--ink:#183e3a;--mint:#eff7ed;--green:#197c66;--line:#dce8d8;--orange:#ffab40}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;min-height:100%;background:var(--mint);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;overscroll-behavior:none;touch-action:pan-y}
+button{font:inherit;color:inherit;cursor:pointer;border:0;touch-action:manipulation}
+button:focus-visible{outline:3px solid #168d8d;outline-offset:3px}
+button:active{transform:translateY(2px)}
+.wrap{max-width:1200px;margin:auto;padding:clamp(12px,2.4vw,24px);padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(14px,env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.eyebrow{font-size:12px;font-weight:750;color:#4d776a;letter-spacing:1px}
+h1{font-size:clamp(26px,3.5vw,40px);margin:2px 0 0;letter-spacing:-1px;line-height:1.15}
+.voice{background:white;border:1px solid var(--line);border-radius:16px;padding:10px 15px;min-height:52px;font-weight:800;display:flex;align-items:center;gap:8px;white-space:nowrap;box-shadow:0 3px 0 #d9e7d8}
+.voice span{font-size:22px}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,280px);gap:14px;align-items:start}
+.stage{border-radius:25px;background:#fff;border:1px solid #d9e6d8;overflow:hidden;box-shadow:0 5px 0 #dce8d8}
+canvas{display:block;width:100%;height:auto;aspect-ratio:800/460;touch-action:none;outline:none;cursor:grab}
+canvas.dragging{cursor:grabbing}
+.hint{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;border-top:1px solid #e1eee4;background:#fafff9;font-size:clamp(14px,1.8vw,18px);font-weight:750;min-height:54px}
+.dot{display:inline-block;width:10px;height:10px;background:#f5a13d;border-radius:50%;margin-right:7px;flex-shrink:0}
+.status{color:#237761;font-weight:800;text-align:right}
+.panel{background:white;border-radius:22px;padding:16px;border:1px solid var(--line);box-shadow:0 5px 0 #dce8d8;display:flex;flex-direction:column;gap:13px}
+.legend{font-size:14px;font-weight:800;color:#50776d;margin-bottom:7px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mode{min-height:77px;border-radius:15px;background:#f0f5ee;border:2px solid transparent;padding:8px 4px;font-size:15px;font-weight:850;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.mode[aria-pressed=true]{background:#daf1e3;border-color:#20866a;color:#126447}
+.gears{display:flex;align-items:center;gap:2px;height:29px;line-height:1;font-size:25px;color:#d88525}
+.gears span{color:#288a75}.gears .big{font-size:33px}.gears .same{font-size:25px}
+.turns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.turn{min-height:80px;border-radius:16px;background:#ffbb55;box-shadow:0 4px 0 #db8c29;font-size:17px;font-weight:900;line-height:1.2;padding:8px 4px;touch-action:none}
+.turn.reverse{background:#daeee5;box-shadow:0 4px 0 #a9cbbb;color:#216952}
+.turn b{display:block;font-size:30px;line-height:1.1;font-weight:800}
+.turn.held{transform:translateY(3px);box-shadow:0 1px 0 #c58c43}
+.explain{background:#f2f8f1;border-radius:14px;padding:11px 12px;line-height:1.55;font-size:15px;font-weight:700;min-height:70px}
+.counters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.count{border-radius:12px;background:#fff4de;padding:8px 9px;text-align:center;font-size:12px;font-weight:800;color:#985b19}
+.count:nth-child(2){background:#e1f4ec;color:#176e5a}
+.count strong{font-size:24px;display:block;font-variant-numeric:tabular-nums;line-height:1.1;margin-top:4px}
+.reset{background:white;border:1px solid #d7e4d8;border-radius:14px;min-height:46px;font-weight:800}
+footer{font-size:12px;color:#56746b;padding:14px 2px 0;line-height:1.5}
+@media(max-width:750px){.layout{grid-template-columns:1fr;gap:12px}.panel{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}.panel .explain,.panel .reset{align-self:stretch}.panel .counters{grid-column:1/-1}.mode{min-height:66px}.turn{min-height:70px}.hint{padding:10px 12px}.voice{padding:9px 11px}}
+@media(max-width:400px){.wrap{padding:10px}.panel{gap:8px}.hint{font-size:13px}.mode,.turn{font-size:14px}.voice{font-size:14px}.explain{font-size:13px}}
+@media(min-width:751px) and (max-height:650px){.wrap{padding-top:10px}.panel{gap:8px;padding:11px}.mode{min-height:60px}.turn{min-height:62px}.explain{min-height:50px;padding:7px}.hint{min-height:42px;padding:8px 13px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header><div><div class="eyebrow">伊恩的科学游乐园 · 机械实验</div><h1>齿轮小车库</h1></div><button id="voice" class="voice" type="button"><span aria-hidden="true">🔊</span>听一听</button></header>
+<div class="layout">
+<section class="stage" aria-label="齿轮和车库动画">
+<canvas id="scene" width="800" height="460" role="img" aria-label="橙色手摇齿轮与绿色齿轮啮合，绿色齿轮通过卷绳打开车库门"></canvas>
+<div class="hint" aria-live="polite"><span><i class="dot"></i>拖橙色摇把，或按住开门</span><span class="status" id="status">小车等你开门</span></div>
+</section>
+<section class="panel" aria-label="实验操作">
+<div><div class="legend">换一组齿轮</div><div class="modes">
+<button id="large" class="mode" aria-pressed="true"><span class="gears">⚙<span class="big">⚙</span></span>一小一大</button>
+<button id="equal" class="mode" aria-pressed="false"><span class="gears">⚙<span class="same">⚙</span></span>一样大</button></div></div>
+<div><div class="legend">按住转动</div><div class="turns"><button id="open" class="turn"><b>↻</b>开门</button><button id="close" class="turn reverse"><b>↺</b>关门</button></div></div>
+<div class="counters" aria-label="从关门位置开始转过的圈数"><div class="count">橙色转动<strong id="inputTurns">0.0 圈</strong></div><div class="count">绿色转动<strong id="outputTurns">0.0 圈</strong></div></div>
+<div id="explain" class="explain">小齿轮带动大齿轮，方向相反，大齿轮转得更慢。</div>
+<button id="reset" class="reset">↺ 重新开始</button>
+</section>
+</div>
+<footer>家长提示：这是齿轮与卷绳机构的简化模型；相同大小的齿轮反向等速，大齿轮受小齿轮驱动时转得较慢。改变齿轮组会复位，方便比较。圈数表示离开关门起点的转动量。</footer>
+</main>
+<script>
+(()=>{
+'use strict';
+const W=800,H=460, canvas=document.querySelector('#scene'),ctx=canvas.getContext('2d');
+const $=id=>document.getElementById(id);
+const TAU=Math.PI*2, A={x:120,y:265,r:52,n:12};
+const state={large:true, angle:0, speed:0, hold:0, car:0, drag:null, retreat:false};
+const cap=9.3;
+let last=performance.now(), frame=0, voiceOn=true, speech=null;
+function out(){return {x:A.x+A.r+(state.large?104:52),y:A.y,r:state.large?104:52,n:state.large?24:12};}
+function ratio(){return 12/out().n}
+function progress(){return Math.min(1,Math.max(0,state.angle*ratio()/cap))}
+function advance(d){
+ if(d<0&&state.car>0){state.retreat=true;return 0}
+ if(d>0)state.retreat=false;
+ const old=state.angle;state.angle=Math.max(0,Math.min(cap/ratio(),old+d));return state.angle-old
+}
+function round(x,y,w,h,r){ctx.beginPath();r=Math.min(r,w/2,h/2);ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath()}
+function rect(x,y,w,h,r,c,stroke){round(x,y,w,h,r);ctx.fillStyle=c;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke()}}
+function circ(x,y,r,c,stroke,l=2){ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fillStyle=c;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=l;ctx.stroke()}}
+function line(points,color,width=3,dash=[]){ctx.beginPath();ctx.setLineDash(dash);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.lineJoin='round';points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();ctx.setLineDash([])}
+function txt(s,x,y,size,color='#23443b',weight=700,align='center'){ctx.fillStyle=color;ctx.font=weight+' '+size+'px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif';ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillText(s,x,y)}
+function poly(points,c,stroke){ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=c;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke()}}
+function gear(g,a,primary){ctx.save();ctx.translate(g.x,g.y);ctx.rotate(a);
+ const c=primary?'#f7ad3d':'#279b80', dark=primary?'#ce7c25':'#167a68', light=primary?'#ffe2a2':'#a4dfce', pitch=TAU/g.n;
+ ctx.beginPath();
+ for(let i=0;i<g.n;i++){for(const [off,r] of [[-.5,g.r-7],[-.31,g.r-7],[-.22,g.r+7],[.22,g.r+7],[.31,g.r-7],[.5,g.r-7]]){let p=i*pitch+off*pitch,x=Math.cos(p)*r,y=Math.sin(p)*r;i===0&&off===-.5?ctx.moveTo(x,y):ctx.lineTo(x,y)}}ctx.closePath();ctx.fillStyle=c;ctx.fill();ctx.strokeStyle=dark;ctx.lineWidth=2.5;ctx.stroke();
+ circ(0,0,g.r-14,light,dark,2);
+ for(let i=0;i<(g.n===24?5:3);i++){const q=i*TAU/(g.n===24?5:3);circ(Math.cos(q)*g.r*.52,Math.sin(q)*g.r*.52,g.r*.12,c,dark,1.5)}
+ circ(0,0,primary?13:19,dark,'#f6faf6',2.5);
+ line([[g.r*.18,0],[g.r*.72,0]],primary?'#b86a1c':'#0e6e5d',5);
+ if(primary){circ(34,0,15,'#fff3d3','#b97024',3);circ(32,-3,4,'#fff');}
+ else {circ(0,0,15,'#e2f7ed','#176d59',2);line([[-10,0],[10,0]],'#176d59',3)}
+ ctx.restore();
+}
+function arrow(cx,cy,r,d,color){ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=4;ctx.lineCap='round';const start=-2.5,end=d>0?-0.75:-4.2;ctx.arc(cx,cy,r,start,end,d<0);ctx.stroke();const x=cx+Math.cos(end)*r,y=cy+Math.sin(end)*r,ang=end+(d>0?Math.PI/2:-Math.PI/2);poly([[x+Math.cos(ang)*8,y+Math.sin(ang)*8],[x+Math.cos(ang+2.4)*10,y+Math.sin(ang+2.4)*10],[x+Math.cos(ang-2.4)*10,y+Math.sin(ang-2.4)*10]],color)}
+function car(x,y,s){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.fillStyle='#183d3822';ctx.beginPath();ctx.ellipse(0,43,69,12,0,0,TAU);ctx.fill();rect(-58,15,20,34,7,'#354b4a');rect(38,15,20,34,7,'#354b4a');poly([[-46,-3],[-31,-30],[28,-30],[46,-3]],'#e87a36','#a7552c');poly([[-33,-7],[-23,-24],[21,-24],[33,-7]],'#b8e9ed','#588b8c');rect(-62,-8,124,44,14,'#f4a344','#b66c29');rect(-51,2,22,13,5,'#fff6cc');rect(29,2,22,13,5,'#fff6cc');rect(-24,15,48,8,4,'#ac6638');rect(-57,28,114,7,3,'#d5ebe2');ctx.restore()}
+function draw(){
+ const b=out(),p=progress(), doorBottom=340-p*191;
+ ctx.clearRect(0,0,W,H);
+ const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#e3f4ed');bg.addColorStop(1,'#f8fbf0');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ // workshop walls and floor
+ for(let x=26;x<800;x+=55){for(let y=20;y<125;y+=26)circ(x,y,1.4,'#bcded1')}
+ ctx.fillStyle='#d8e8d9';ctx.fillRect(0,373,W,87);line([[0,373],[800,373]],'#b9d3c3',2);
+ poly([[478,343],[691,343],[768,460],[409,460]],'#bccdca');line([[585,369],[585,456]],'#eaf5ee',3,[10,13]);
+ // cabinet
+ rect(33,139,371,237,23,'#d8e7d8','#b7d0bd');rect(43,130,351,232,20,'#f7faf1','#c0d4bd');
+ for(const x of [56,380])for(const y of [144,348])circ(x,y,4,'#b4cbbd');
+ // rope mechanical route, hidden behind gears
+ line([[b.x+19,b.y],[b.x+19,112],[461,112],[461,doorBottom]],'#557b71',5);
+ circ(b.x+19,112,9,'#c0d8cc','#456e64');circ(461,112,9,'#c0d8cc','#456e64');
+ // garage face
+ rect(435,93,306,262,18,'#f1cb8d','#c39760');rect(452,130,271,211,8,'#536c65','#344f48');
+ rect(469,146,236,194,5,'#77948a');
+ ctx.save();round(452,130,271,211,8);ctx.clip();
+ for(let i=0;i<6;i++)line([[460,171+i*30],[714,171+i*30]],'#6b887e',1.4);
+ if(state.car<0.04)car(586,283,1.02);
+ ctx.restore();
+ if(doorBottom>136){
+ ctx.save();round(452,130,271,211,8);ctx.clip();rect(453,132,269,doorBottom-130,3,'#81b6a8','#416e63');
+ for(let y=145;y<doorBottom;y+=22){line([[456,y],[720,y]],'#c8e6db',2);line([[456,y+2],[720,y+2]],'#609a8c',1)}rect(453,doorBottom-9,269,9,3,'#477e72');ctx.restore();
+ }
+ rect(435,94,306,38,11,'#c79352');txt('小车库',588,114,20,'#fff6e4',850);
+ rect(438,139,13,215,5,'#e9b875');rect(724,139,13,215,5,'#e9b875');
+ // cable attaches to the moving edge
+ line([[461,112],[461,doorBottom]],'#456e64',4);circ(461,doorBottom,5,'#efbc5b','#557b71');
+ if(state.car>=.04)car(586+state.car*20,283+state.car*105,1.02+state.car*.1);
+ // gears and labels
+ gear(A,state.angle,true);gear(b,-state.angle*ratio()+Math.PI/b.n,false);
+ const d=state.hold|| (Math.abs(state.speed)>.02?Math.sign(state.speed):1);
+ arrow(A.x,A.y,A.r+20,d,'#b87729');arrow(b.x,b.y,b.r+19,-d,'#237c67');
+ txt('转这里',A.x,165,18,'#9b5b1b',850);
+ txt(state.large?'大齿轮':'小齿轮',b.x,390,18,'#236d5a',850);
+ txt('手摇齿轮',A.x,390,18,'#a96b24',850);
+ // top instruction plaques
+ rect(28,27,170,53,16,'#fffaf0','#eadcc1');circ(53,53,10,'#f1a53d');txt('我来转动',115,53,18,'#805b28',800);
+ rect(210,27,171,53,16,'#f4fff9','#c3e4d6');circ(235,53,10,'#289a80');txt('它也会转',297,53,18,'#216e5b',800);
+ // progress
+ rect(483,31,228,16,8,'#c5ded3');if(p>.001)rect(483,31,228*p,16,8,'#259c7c');txt(p>=.999?'车库开啦！':p<=.001?'车库关着':'车库门正在移动',597,64,17,'#2c6d5b',850);
+ if(p>=.999){for(const [x,y] of [[447,72],[737,71],[713,63]]){line([[x-5,y],[x+5,y]],'#eab442',3);line([[x,y-5],[x,y+5]],'#eab442',3)}}
+}
+function updateLabels(){const p=progress();$('inputTurns').textContent=(state.angle/TAU).toFixed(1)+' 圈';$('outputTurns').textContent=(state.angle*ratio()/TAU).toFixed(1)+' 圈';const status=p>=.999?'小车出来啦！':p<=.001?'小车等你开门':'继续转，门在动';if($('status').textContent!==status)$('status').textContent=status;}
+function say(s){if(!voiceOn||!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window))return;try{window.speechSynthesis.cancel();speech=new SpeechSynthesisUtterance(s);speech.lang='zh-CN';speech.rate=.88;const v=speechSynthesis.getVoices().find(v=>/^zh[-_]CN/i.test(v.lang))||speechSynthesis.getVoices().find(v=>/^zh/i.test(v.lang));if(v)speech.voice=v;window.speechSynthesis.speak(speech)}catch(e){}}
+function lesson(){return state.large?'伊恩，转动橙色的小齿轮，绿色的大齿轮就会反方向转，而且转得更慢！试试看，帮小车打开门。':'伊恩，两个一样大的齿轮，会反方向转，转得一样快。看看这次车库门是不是更快打开。'}
+function reset(lg=state.large){state.large=lg;state.angle=0;state.speed=0;state.hold=0;state.drag=null;state.car=0;state.retreat=false;canvas.classList.remove('dragging');document.querySelectorAll('.turn').forEach(x=>x.classList.remove('held'));$('large').setAttribute('aria-pressed',String(lg));$('equal').setAttribute('aria-pressed',String(!lg));$('explain').textContent=lg?'小齿轮带动大齿轮，方向相反，大齿轮转得更慢。':'两个一样大的齿轮，方向相反，转得一样快。';updateLabels();draw()}
+function resize(){const r=canvas.getBoundingClientRect();const d=Math.min(devicePixelRatio||1,2);canvas.width=Math.max(1,Math.round(r.width*d));canvas.height=Math.max(1,Math.round(r.height*d));ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);draw()}
+let lastPaint='';
+function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(state.hold){state.speed=advance(state.hold*3.4*dt)/Math.max(.001,dt)}
+ else if(!state.drag)state.speed*=.82;
+ const p=progress();
+ if(p>=.999&&!state.retreat){state.car=Math.min(1,state.car+dt*.65)}
+ else {state.car=Math.max(0,state.car-dt*3);}
+ const key=[state.large,state.angle,state.car,Math.sign(state.speed),state.retreat].join('|');
+ if(key!==lastPaint){draw();updateLabels();lastPaint=key;}
+ frame=requestAnimationFrame(tick);
+}
+function point(e){const r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H}}
+canvas.addEventListener('pointerdown',e=>{const q=point(e);if(Math.hypot(q.x-A.x,q.y-A.y)>A.r+31||state.drag||state.hold)return;e.preventDefault();state.drag={id:e.pointerId,angle:Math.atan2(q.y-A.y,q.x-A.x),valid:Math.hypot(q.x-A.x,q.y-A.y)>15};canvas.setPointerCapture(e.pointerId);canvas.classList.add('dragging')});
+canvas.addEventListener('pointermove',e=>{if(!state.drag||state.drag.id!==e.pointerId)return;const q=point(e),r=Math.hypot(q.x-A.x,q.y-A.y),a=Math.atan2(q.y-A.y,q.x-A.x);if(r<15){state.drag.valid=false;return;}if(state.drag.valid){let delta=a-state.drag.angle;delta=Math.atan2(Math.sin(delta),Math.cos(delta));state.speed=advance(delta)*12}state.drag.angle=a;state.drag.valid=true});
+function endDrag(e){if(state.drag&&state.drag.id===e.pointerId){state.drag=null;canvas.classList.remove('dragging')}}
+['pointerup','pointercancel','lostpointercapture'].forEach(k=>canvas.addEventListener(k,endDrag));
+function bindHold(id,d){const el=$(id);let pid=null,keydown=false;function begin(){if(state.drag||state.hold)return false;state.hold=d;el.classList.add('held');return true}function stop(){if(state.hold===d)state.hold=0;pid=null;keydown=false;el.classList.remove('held')}
+ el.addEventListener('pointerdown',e=>{if(pid!==null||!begin())return;e.preventDefault();pid=e.pointerId;el.setPointerCapture(pid)});
+ ['pointerup','pointercancel','lostpointercapture'].forEach(k=>el.addEventListener(k,e=>{if(pid===e.pointerId)stop()}));
+ el.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!keydown&&begin())keydown=true}});
+ el.addEventListener('keyup',e=>{if((e.key===' '||e.key==='Enter')&&keydown)stop()});
+ el.addEventListener('blur',stop);
+ el.addEventListener('click',e=>{if(e.detail===0&&!keydown)advance(d*.35)})}
+bindHold('open',1);bindHold('close',-1);
+$('large').addEventListener('click',()=>{if(!state.large){reset(true);say(lesson())}});
+$('equal').addEventListener('click',()=>{if(state.large){reset(false);say(lesson())}});
+$('voice').addEventListener('click',()=>{say(progress()>=.999?'成功啦！小车出来了。换一组齿轮，再看看哪一组开门更快。':lesson())});
+$('reset').addEventListener('click',()=>{reset();if('speechSynthesis'in window)speechSynthesis.cancel()});
+window.addEventListener('blur',()=>{state.hold=0;state.drag=null;canvas.classList.remove('dragging');document.querySelectorAll('.turn').forEach(x=>x.classList.remove('held'))});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){state.hold=0;state.drag=null;canvas.classList.remove('dragging');document.querySelectorAll('.turn').forEach(x=>x.classList.remove('held'));if('speechSynthesis'in window)speechSynthesis.cancel()}});
+document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
+document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
+document.addEventListener('gesturechange',e=>e.preventDefault(),{passive:false});
+let lastTouch=0;document.addEventListener('touchend',e=>{const t=Date.now();if(t-lastTouch<300&&e.cancelable&&e.target===canvas)e.preventDefault();lastTouch=t},{passive:false});
+if(!('speechSynthesis'in window)){$('voice').textContent='语音不可用';$('voice').disabled=true}
+if('ResizeObserver'in window)new ResizeObserver(resize).observe(canvas);else window.addEventListener('resize',resize);
+resize();reset(true);frame=requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
