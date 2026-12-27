@@ -1,72 +1,82 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>战斗机机炮原理 · 伊恩的科学游乐园</title>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#e4efff"><title>战斗机飞行与投放原理 · 伊恩的科学游乐园</title>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}html,body{margin:0;background:#eaf2ff;color:#203b56;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;overscroll-behavior:none;touch-action:pan-y}main{max-width:1180px;margin:auto;padding:clamp(12px,2.3vw,24px);padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(14px,env(safe-area-inset-bottom))}header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}h1{font-size:clamp(25px,3.5vw,39px);line-height:1.1;margin:4px 0}.sub{font-size:13px;font-weight:750;color:#647d9a}button,a{font:inherit;touch-action:manipulation;color:inherit}button{cursor:pointer;border:0}button:active{transform:translateY(2px)}button:focus-visible,a:focus-visible{outline:3px solid #2673ce;outline-offset:2px}.head-actions{display:flex;gap:8px;flex:none}.head-actions>*{display:flex;align-items:center;justify-content:center;background:white;padding:11px 13px;border-radius:15px;text-decoration:none;font-size:14px;font-weight:850;min-height:48px;box-shadow:0 3px 0 #cfdef0}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,260px);gap:14px;align-items:start}.stage,.controls{background:#fff;border-radius:23px;border:1px solid #d1dff1;box-shadow:0 5px 0 #cddbf0;overflow:hidden}canvas{display:block;width:100%;height:auto;aspect-ratio:800/478;touch-action:none}.caption{display:flex;align-items:center;gap:12px;border-top:1px solid #dce9f7;background:#f8fbff;padding:12px 16px;min-height:76px}.badge{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:14px;background:#deedff;font-size:26px}.caption h2{margin:0 0 3px;font-size:20px}.caption p{margin:0;color:#57728e;font-weight:730;font-size:14px;line-height:1.5}.controls{padding:15px;display:flex;flex-direction:column;gap:12px}.play{min-height:70px;background:#2679cc;color:#fff;border-radius:17px;font-size:20px;font-weight:900;box-shadow:0 4px 0 #1a5b9e}.reset{min-height:47px;border-radius:13px;background:#f2f6fd;border:1px solid #d5e2f3;font-weight:800}.label{font-size:14px;font-weight:850;color:#5d7691;margin-bottom:6px}.steps{display:grid;grid-template-columns:1fr 1fr;gap:8px}.step{background:#eff5fc;border:2px solid transparent;border-radius:14px;min-height:66px;font-weight:850;font-size:16px;padding:5px}.step i{font-style:normal;font-size:23px;display:block}.step[aria-pressed=true]{background:#d9edff;border-color:#3786d5;color:#175b9f}.small{color:#637c97;font-size:12px;line-height:1.6;margin:14px 3px}
-@media(max-width:760px){.layout{grid-template-columns:1fr}.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}.group{grid-column:1/-1}.steps{grid-template-columns:repeat(4,1fr)}.head-actions>*{padding:9px;font-size:12px}.play{min-height:58px}.caption{padding:10px 12px}.step{font-size:14px;min-height:58px}}
-</style></head><body><main>
-<header><div><div class="sub">伊恩的科学游乐园 · 飞机机械</div><h1>战斗机机炮原理</h1></div><div class="head-actions"><a href="./index.html">⌂ 首页</a><button id="voice">🔊 听一听</button></div></header>
-<div class="layout"><section class="stage"><canvas id="scene" width="800" height="478" role="img" aria-label="飞机和四个示意区域，动态观察弹药自动输送、气体膨胀推动弹丸和弹壳处理"></canvas>
-<div class="caption"><div class="badge" id="badge">📦</div><div><h2 id="title">弹药储存</h2><p id="desc">飞机起飞前由专业人员准备，弹药放在储存装置里。</p></div></div></section>
-<section class="controls"><button class="play" id="play" aria-pressed="false">▶ 播放原理动画</button><div class="group"><div class="label">选择一个环节观察</div><div class="steps"><button class="step" data-step="0" aria-pressed="true"><i>📦</i>储存</button><button class="step" data-step="1" aria-pressed="false"><i>➡️</i>输送</button><button class="step" data-step="2" aria-pressed="false"><i>💨</i>气体推力</button><button class="step" data-step="3" aria-pressed="false"><i>♻️</i>循环</button></div></div><button class="reset" id="reset">↺ 重新观察</button></section></div>
-<p class="small">这是用于认识自动输送和气体推力的概念动画，不是任何实际型号的机炮结构图。不同飞机的储存、输送和弹壳处理方式可能不同。本实验不模拟实物装填、瞄准或射击操作。</p></main>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}html,body{margin:0;background:#e4efff;color:#203951;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;overscroll-behavior:none;touch-action:pan-y}main{max-width:1180px;margin:auto;padding:clamp(10px,2vw,22px);padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(14px,env(safe-area-inset-bottom))}header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}h1{font-size:clamp(24px,3.6vw,38px);line-height:1.08;margin:4px 0}.sub{font-size:13px;color:#4b6e92;font-weight:800}button,a{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button{border:0;cursor:pointer}button:active{transform:translateY(2px)}button:focus-visible,a:focus-visible{outline:3px solid #367cc7;outline-offset:2px}.head{display:flex;gap:8px;flex:none}.head>*{background:white;border-radius:15px;padding:11px 13px;min-height:48px;display:flex;align-items:center;justify-content:center;text-decoration:none;font-weight:850;font-size:14px;box-shadow:0 3px 0 #c5d6ed}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(205px,250px);gap:14px;align-items:start}.stage,.controls{background:white;border-radius:24px;border:1px solid #cddff1;box-shadow:0 5px 0 #c9daed;overflow:hidden}canvas{width:100%;height:auto;display:block;aspect-ratio:800/480;touch-action:none}.caption{min-height:75px;background:#f8fbff;border-top:1px solid #d6e4f4;padding:12px 16px;display:flex;align-items:center;gap:10px}.icon{flex:none;width:48px;height:48px;background:#dfedff;display:grid;place-items:center;font-size:26px;border-radius:14px}.caption h2{margin:0 0 3px;font-size:20px}.caption p{margin:0;color:#57748f;font-size:14px;line-height:1.45;font-weight:750}.controls{padding:14px;display:flex;flex-direction:column;gap:11px}.play{min-height:74px;border-radius:17px;background:#226fc0;color:#fff;box-shadow:0 4px 0 #1c5191;font-size:20px;font-weight:950}.next{background:#ffca6c;box-shadow:0 4px 0 #d29b42;min-height:60px;border-radius:15px;font-weight:900;font-size:17px}.steps{display:grid;grid-template-columns:1fr 1fr;gap:7px}.step{background:#edf5fd;border:2px solid transparent;border-radius:13px;min-height:58px;padding:4px;font-size:15px;font-weight:850}.step i{display:block;font-style:normal;font-size:21px}.step[aria-pressed=true]{background:#d8ecff;border-color:#327ec8;color:#185e9b}.reset{background:#f2f6fb;border:1px solid #dbe5ef;border-radius:12px;min-height:43px;font-weight:800}.note{font-size:12px;line-height:1.55;color:#647d97;margin:14px 2px 0}
+@media(max-width:770px){.layout{grid-template-columns:1fr}.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}.steps{grid-column:1/-1;grid-template-columns:repeat(5,1fr)}.step{font-size:13px;min-height:56px}.reset{grid-column:1/-1}.play{min-height:58px}.head>*{padding:9px;font-size:13px}.caption{padding:9px 12px}}@media(max-width:400px){header{gap:5px}.head{gap:5px}.head>*{padding:8px;font-size:12px}.sub{font-size:11px}.step{font-size:12px}.caption p{font-size:12px}}
+</style></head><body><main><header><div><div class="sub">伊恩的科学游乐园 · 飞机机械</div><h1>战斗机飞行与投放原理</h1></div><div class="head"><a href="./index.html">⌂ 首页</a><button id="voice">🔊 听一听</button></div></header>
+<div class="layout"><section class="stage"><canvas id="scene" width="800" height="480" role="img" aria-label="战斗机动态侧面，展示地面准备、跑道滑行、起飞、机内载荷观察与无爆炸训练载荷下落"></canvas><div class="caption"><div id="icon" class="icon">📦</div><div><h2 id="title">地面准备</h2><p id="desc">起飞前，专业人员在地面准备好机内载荷。</p></div></div></section>
+<section class="controls"><button id="play" class="play" aria-pressed="false">▶ 开始动画</button><button id="next" class="next">下一段 ▶</button><div class="steps"><button class="step" data-phase="0" aria-pressed="true"><i>📦</i>准备</button><button class="step" data-phase="1" aria-pressed="false"><i>🛞</i>滑行</button><button class="step" data-phase="2" aria-pressed="false"><i>✈️</i>起飞</button><button class="step" data-phase="3" aria-pressed="false"><i>🔍</i>机内观察</button><button class="step" data-phase="4" aria-pressed="false"><i>⬇️</i>下落</button></div><button id="reset" class="reset">↺ 重新开始</button></section></div>
+<p class="note">教学说明：虚构飞机和非实物结构示意。真实战斗机通常在地面由专业人员完成武器装载；机炮弹药的自动输送和其他载荷投放是不同系统。本页只显示概念性的机内储存与移动，以及无爆炸训练载荷的下落，不是实机操作指南。</p></main>
 <script>
 (()=>{
-'use strict';
-const W=800,H=478,$=id=>document.getElementById(id),canvas=$('scene'),ctx=canvas.getContext('2d'),TAU=Math.PI*2;
-const data=[
-['📦','弹药储存','飞机起飞前由专业人员准备，弹药放在储存装置里。','伊恩，飞机里的弹药在起飞之前由专业人员准备好，放在储存装置里。'],
-['➡️','自动输送','飞行中，机内的自动输送系统将弹药送到工作区域。','飞机里面的自动输送系统，会把弹药从储存区域送到工作区域。'],
-['💨','气体推力','气体快速膨胀，推动弹丸向前，弹壳与弹丸分离。','气体快速膨胀时会产生推力，把弹丸向前推。就像空气推动一个轻轻的软球，这是气体的力量。'],
-['♻️','重复循环','装置处理剩余弹壳，输送系统可以再次循环。','弹丸离开后，剩余的弹壳由系统处理。自动输送和处理可以不断循环。不同的飞机采用不同的设计。']
+'use strict';const $=id=>document.getElementById(id),c=$('scene'),g=c.getContext('2d'),W=800,H=480,TAU=Math.PI*2;
+const D=[
+{icon:'📦',title:'地面准备',desc:'起飞前，专业人员在地面准备好机内载荷。',say:'伊恩，飞机还在跑道旁。飞机携带的载荷通常在地面由专业人员准备好。',sec:3.5},
+{icon:'🛞',title:'跑道滑行',desc:'发动机提供推力，飞机沿跑道加速。',say:'发动机向后喷出气流，推动飞机向前。飞机在跑道上滑行，越来越快。',sec:4},
+{icon:'✈️',title:'抬头起飞',desc:'飞机获得足够升力，离开地面，收起起落架。',say:'飞机速度增大，机翼产生的升力让飞机离开地面。起飞之后，起落架可以收起来。',sec:4},
+{icon:'🔍',title:'空中机内观察',desc:'透明观察窗显示已经携带的载荷和概念性自动输送。',say:'现在飞机在空中。看看透明观察窗，里面的载荷已经在地面准备好。机内自动输送可以移动物品。',sec:5},
+{icon:'⬇️',title:'训练载荷下落',desc:'无爆炸训练载荷离开飞机，在重力作用下落到空地。',say:'训练载荷离开飞机以后，受到地球引力向下运动。飞机继续向前，载荷最终落到空地上。',sec:6}
 ];
-let phase=0,p=0,playing=false,single=false,last=performance.now(),dirty=true,speech=null;
-const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-function rr(x,y,w,h,r,fill,stroke){r=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke()}}
-function poly(pts,fill,stroke){ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke()}}
-function line(pts,color,w=2,dash=[]){ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=w;ctx.lineCap='round';ctx.lineJoin='round';ctx.setLineDash(dash);pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();ctx.setLineDash([])}
-function circ(x,y,r,fill,stroke){ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke()}}
-function t(s,x,y,size=16,color='#294b6c',weight=800){ctx.fillStyle=color;ctx.font=weight+' '+size+'px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(s,x,y)}
-function arrow(x,y,dx,dy,col){let a=Math.atan2(dy,dx);line([[x,y],[x+dx,y+dy]],col,4);poly([[x+dx,y+dy],[x+dx-12*Math.cos(a-.55),y+dy-12*Math.sin(a-.55)],[x+dx-12*Math.cos(a+.55),y+dy-12*Math.sin(a+.55)]],col)}
-// deliberately abstract token: colored portions indicate two pieces, not a real mechanical drawing.
-function token(x,y,scale=1,part='all'){ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);if(part!=='tip')rr(-20,-10,29,20,5,'#d6ac68','#977344');if(part!=='case')rr(8,-10,17,20,8,'#83b2d6','#537e9e');ctx.restore()}
-function draw(){ctx.clearRect(0,0,W,H);let bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#dfedff');bg.addColorStop(1,'#f9fbff');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
- // fictional aircraft silhouette, not a real aircraft schematic.
- for(let i=0;i<5;i++){let x=40+i*170;line([[x,34],[x+58,34]],'#ffffff',3)}
- ctx.save();ctx.translate(8,0);poly([[86,102],[147,85],[199,74],[247,43],[287,44],[321,74],[525,77],[641,93],[702,108],[640,122],[523,133],[324,132],[283,163],[247,163],[198,132],[147,124],[86,119]],'#91a8bd','#617f99');poly([[175,84],[139,35],[190,40],[247,83]],'#6e8aa4','#617f99');poly([[175,129],[139,178],[190,173],[247,127]],'#6e8aa4','#617f99');poly([[327,76],[391,10],[461,12],[428,77]],'#6f8da8','#607f9c');poly([[327,132],[391,198],[461,196],[428,132]],'#6f8da8','#607f9c');rr(510,92,90,26,13,'#d7eff9','#668fae');line([[143,111],[650,111]],'#d3e0eb',2);ctx.restore();
- rr(353,86,145,38,10,'#ffd58a80','#e0a645');t('机内系统示意',425,105,14,'#84591e');line([[425,126],[425,201]],'#deab54',3,[6,7]);t('把机内的功能区域放大观察',400,211,17,'#476f97');
- // four schematic modules, no representation of actual firing assembly
- const boxes=[{x:30,w:166,name:'储存区域'},{x:218,w:166,name:'自动输送'},{x:406,w:166,name:'气体推力'},{x:594,w:176,name:'后续处理'}];
- boxes.forEach((b,i)=>{rr(b.x,240,b.w,198,17,i===phase?'#ffffff':'#f1f6fc',i===phase?'#3e8fd9':'#c8d9ec');t(b.name,b.x+b.w/2,264,17,i===phase?'#2168a5':'#5c7894')});
- // visual map with symbolic cartridges and transfer path.
- for(let i=0;i<3;i++)for(let j=0;j<3;j++)token(74+i*31,303+j*32,.58);
- if(phase===0){let a=.5+.5*Math.sin(p*Math.PI);rr(48,286,127,100,12,null,'#eca94e');t('由专业人员准备',113,414,14,'#8c6a36');}
- arrow(196,333,22,0,phase===1?'#297fc9':'#a4bad0');arrow(384,333,22,0,phase===2?'#297fc9':'#a4bad0');arrow(572,333,22,0,phase===3?'#297fc9':'#a4bad0');
- rr(232,305,138,58,13,'#dfe9f5','#a4bad0');line([[242,334],[360,334]],'#8ba9c7',3,[7,7]);
- if(phase===1){token(252+98*p,334,1);arrow(262,386,80,0,'#2c7bc5')}else{token(302,334,.8)}
- t('自动移动',301,414,14,'#587c9e');
- // not a barrel drawing: pressure as a free-floating visual metaphor
- rr(420,293,138,78,12,'#f2f7fd','#d1e0f0');
- if(phase===2){let q=clamp(p,0,1);for(let i=0;i<7;i++){let f=i/7;circ(445+q*(18+i*3),335+Math.sin(f*TAU)*q*25,4+q*6,'rgba(244,172,71,'+(.8-q*.55)+')')}token(455,334,.85,'case');token(460+70*q,334,.85,'tip');if(q>.15)arrow(468,390,64*q,0,'#e3a13f')}
- else{token(480,334,.9);t('气体产生推力',489,390,14,'#8d713c')}
- t('弹丸与弹壳分离',489,414,14,'#587c9e');
- rr(612,304,138,58,12,'#e3edf5','#bacdde');if(phase===3){token(640+67*p,333,.9,'case');if(p>.35){ctx.beginPath();ctx.strokeStyle='#359680';ctx.lineWidth=4;ctx.arc(682,389,17,.5,TAU-.4);ctx.stroke();arrow(696,377,3,7,'#359680')}}else{token(681,333,.8,'case')}
- t('系统处理剩余弹壳',681,414,13,'#587c9e');
- // soft explanatory progress bar
- rr(42,452,716,9,5,'#d8e4f1');rr(42,452,Math.max(2,716*(phase+p)/4),9,5,'#408bd2');
+let phase=0,p=0,playing=false,single=false,last=performance.now(),dirty=true,nowWorld=0,speech=null;
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));const mix=(a,b,t)=>a+(b-a)*t;const smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
+function rr(x,y,w,h,r,fill,stroke){r=Math.min(r,w/2,h/2);g.beginPath();g.moveTo(x+r,y);g.lineTo(x+w-r,y);g.quadraticCurveTo(x+w,y,x+w,y+r);g.lineTo(x+w,y+h-r);g.quadraticCurveTo(x+w,y+h,x+w-r,y+h);g.lineTo(x+r,y+h);g.quadraticCurveTo(x,y+h,x,y+h-r);g.lineTo(x,y+r);g.quadraticCurveTo(x,y,x+r,y);g.closePath();if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=2;g.stroke()}}
+function line(pts,col,w=2,dash=[]){g.beginPath();g.strokeStyle=col;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.setLineDash(dash);pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke();g.setLineDash([])}
+function poly(pts,fill,stroke){g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fillStyle=fill;g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=2;g.stroke()}}
+function circle(x,y,r,col,stroke){g.beginPath();g.arc(x,y,r,0,TAU);g.fillStyle=col;g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=2;g.stroke()}}
+function ellipse(x,y,rx,ry,col){g.beginPath();g.ellipse(x,y,rx,ry,0,0,TAU);g.fillStyle=col;g.fill()}
+function label(s,x,y,size=17,col='#294c70',weight=800){g.font=weight+' '+size+'px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif';g.textBaseline='middle';g.textAlign='center';g.fillStyle=col;g.fillText(s,x,y)}
+function grad(x,y,x2,y2,a,b){let v=g.createLinearGradient(x,y,x2,y2);v.addColorStop(0,a);v.addColorStop(1,b);return v}
+function arrow(x,y,dx,dy,col,w=4){let a=Math.atan2(dy,dx);line([[x,y],[x+dx,y+dy]],col,w);poly([[x+dx,y+dy],[x+dx-12*Math.cos(a-.5),y+dy-12*Math.sin(a-.5)],[x+dx-12*Math.cos(a+.5),y+dy-12*Math.sin(a+.5)]],col)}
+function token(x,y,scale=1){g.save();g.translate(x,y);g.scale(scale,scale);rr(-14,-7,28,14,6,'#d9aa60','#996d39');rr(3,-7,12,14,6,'#7daed1','#537b9b');g.restore()}
+function packageShape(x,y,sc=1){g.save();g.translate(x,y);g.scale(sc,sc);rr(-13,-10,26,20,5,'#ffca62','#94703a');line([[-10,0],[10,0]],'#fff4cc',3);g.restore()}
+function cloud(x,y,s){g.save();g.translate(x,y);g.scale(s,s);g.globalAlpha=.88;ellipse(0,0,36,15,'#fff');circle(-13,-9,18,'#fff');circle(12,-15,24,'#fff');ellipse(34,1,23,13,'#fff');g.restore()}
+function plane(x,y,s,tilt,gear,cut,tokens,hasPackage){
+ g.save();g.translate(x,y);g.rotate(tilt);g.scale(s,s);
+ // original fictional jet profile, large silhouette and visible moving landing wheels.
+ poly([[-118,7],[-160,-49],[-129,-50],[-68,-9],[-20,-13]],'#6e8cac','#435f7c');
+ poly([[-12,10],[-53,65],[17,65],[77,15]],'#6c8aa5','#4e6d87');
+ poly([[-163,8],[-138,-4],[-66,-15],[18,-22],[82,-18],[142,-10],[178,4],[149,16],[93,22],[-68,25],[-141,19]],grad(-160,0,170,0,'#66849f','#c1d2df'),'#496981');
+ poly([[50,-20],[68,-37],[102,-39],[125,-12]],'#a5daeb','#456985');line([[79,-32],[95,-20]],'#e5f8ff',3);
+ poly([[-127,19],[-157,32],[-172,23],[-147,12]],'#7f95aa','#4e6a86');rr(-166,2,19,19,4,'#415e76','#4e6d87');
+ if(phase===1||phase===2||phase===3||phase===4){g.save();g.globalAlpha=.65;let l=14+Math.sin(nowWorld*18)*4;poly([[-168,7],[-168-l,12],[-168,17]],'#ffb741');g.restore()}
+ if(gear>.02){const gy=26+31*gear;for(let xw of [-49,108]){line([[xw,19],[xw,gy]],'#50667b',5);circle(xw,gy,10*gear,'#263c4d');circle(xw,gy,5*gear,'#afc1cd');let a=nowWorld*9;line([[xw,gy],[xw+Math.cos(a)*4*gear,gy+Math.sin(a)*4*gear]],'#55748c',2)}}
+ if(cut){rr(-101,-6,165,26,8,'#fff9e6','#e4b354');g.save();g.beginPath();g.rect(-97,-5,157,23);g.clip();for(let i=0;i<tokens;i++){let xx=-82+i*32;if(phase===0){let f=clamp(p*5-i);xx=mix(-180,xx,smooth(f));}else if(phase===3){xx+=((p*35)%32);if(xx>43)xx-=128;}token(xx,7,.66)}g.restore();line([[-96,23],[58,23]],'#dda43e',2,[4,4])}
+ if(hasPackage)packageShape(30,34,.72);
+ g.restore()
 }
-function update(){let d=data[phase];$('badge').textContent=d[0];$('title').textContent=d[1];$('desc').textContent=d[2];$('play').textContent=playing&&!single?'Ⅱ 暂停动画':'▶ 播放原理动画';$('play').setAttribute('aria-pressed',String(playing&&!single));document.querySelectorAll('.step').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===phase)));dirty=true}
-function speak(){if(!('speechSynthesis'in window)||!('SpeechSynthesisUtterance'in window))return;try{speechSynthesis.cancel();speech=new SpeechSynthesisUtterance(data[phase][3]);speech.lang='zh-CN';speech.rate=.88;const voices=speechSynthesis.getVoices();const voice=voices.find(v=>/^zh[-_]CN/i.test(v.lang))||voices.find(v=>/^zh/i.test(v.lang));if(voice)speech.voice=voice;speechSynthesis.speak(speech)}catch{}}
-$('play').addEventListener('click',()=>{if(playing&&!single)playing=false;else{if(p>=1){p=0;phase=(phase+1)%4}playing=true;single=false;}update()});
-document.querySelectorAll('.step').forEach((el,i)=>el.addEventListener('click',()=>{phase=i;p=0;single=true;playing=true;update();speak()}));
-$('reset').addEventListener('click',()=>{phase=0;p=0;playing=false;single=false;update();if('speechSynthesis'in window)speechSynthesis.cancel()});
-$('voice').addEventListener('click',speak);
-function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=Math.max(1,Math.round(r.width*d));canvas.height=Math.max(1,Math.round(r.height*d));ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);dirty=true;draw()}
-function tick(now){let dt=clamp((now-last)/1000,0,.05);last=now;if(playing){p+=dt/2.5;if(p>=1){if(single){p=1;playing=false}else{p=0;phase=(phase+1)%4}update()}dirty=true}if(dirty){draw();dirty=false}requestAnimationFrame(tick)}
+function view(){if(phase===0)return{x:300,y:320,s:1.15,tilt:0,gear:1,cut:true};if(phase===1)return{x:mix(300,530,smooth(p)),y:320,s:1.15,tilt:0,gear:1,cut:false};if(phase===2)return{x:mix(530,420,smooth(p)),y:mix(320,155,smooth(p)),s:mix(1.15,1.03,p),tilt:-.21*Math.sin(p*Math.PI),gear:1-smooth((p-.3)/.4),cut:false};if(phase===3)return{x:420+Math.sin(p*TAU)*12,y:155+Math.sin(p*TAU)*4,s:1.45,tilt:0,gear:0,cut:true};return{x:mix(420,700,smooth(p)),y:150,s:1.02,tilt:0,gear:0,cut:false}}
+function draw(){
+ let v=view(),air=phase>=3?1:phase===2?smooth(p):0,groundY=mix(391,438,air);
+ g.clearRect(0,0,W,H);g.fillStyle=grad(0,0,0,H,'#78b9ee','#e7f5ff');g.fillRect(0,0,W,H);
+ circle(710,68,30,'#ffe793');for(let i=0;i<5;i++){let x=((i*195+115-nowWorld*17*(phase>0?1:0))%1000+1000)%1000-90;cloud(x,65+(i%3)*43,.75+(i%2)*.25)}
+ // distant mountains and green ground
+ poly([[0,groundY-25],[80,groundY-94],[155,groundY-43],[227,groundY-105],[310,groundY-32],[390,groundY-77],[480,groundY-18],[560,groundY-106],[650,groundY-48],[734,groundY-82],[800,groundY-30],[800,H],[0,H]],'#9dc6b3');
+ g.fillStyle='#75b18b';g.fillRect(0,groundY-16,W,H-groundY+16);
+ if(air<.96){let road=groundY-4;g.fillStyle='#778c9e';g.fillRect(0,road,W,60);line([[0,road+4],[800,road+4]],'#e2edf1',3);line([[0,road+55],[800,road+55]],'#e2edf1',3);let off=phase===1?nowWorld*95:phase===2?nowWorld*100:0;for(let i=0;i<10;i++){let x=((i*100-off)%900+900)%900-50;line([[x,road+31],[x+43,road+31]],'#f5f8fa',5)}}
+ // scenery and moving plane
+ if(phase===0){rr(29,278,104,100,10,'#dce8ec','#829ca9');rr(41,304,80,73,6,'#94aab3');label('准备区',81,292,15);for(let i=0;i<4;i++){let alpha=clamp(1-(p*4-i));if(alpha>0){g.save();g.globalAlpha=alpha;token(53+i*19,348,.58);g.restore()}}}
+ if(phase===4){let fall=clamp((p-.18)/.56),released=p>=.18;let endX=540; // illustrative visual only, not a trajectory calculation
+ if(released){let fx=mix(450,endX,smooth(fall)),fy=mix(183,groundY-20,fall*fall);g.save();g.globalAlpha=.75;line([[fx-14,fy-29],[fx-4,fy-12]],'#fff',3,[4,6]);g.restore();packageShape(fx,fy,1.08);if(fall>0.98){ellipse(fx,groundY-5,22,6,'#537a5770');label('落到空地',fx,groundY-39,18,'#426e49')}}}
+ plane(v.x,v.y,v.s,v.tilt,v.gear,v.cut,4,phase<4||(phase===4&&p<.18));
+ if(phase===0){rr(193,188,214,53,15,'#ffffffdd','#c3d9ee');label('机内储存观察窗',300,208,17);label('地面专业准备 · 示意',300,228,13,'#6b849a');line([[300,241],[300,300]],'#e8af4e',3,[5,6]);}
+ if(phase===1){arrow(70,242,125,0,'#fff',5);label('加速滑行',132,218,19,'#274e76');}
+ if(phase===2){arrow(101,277,92,-86,'#fff',5);label('升力让飞机离开地面',145,306,17,'#2a547b');}
+ if(phase===3){rr(72,270,656,112,17,'#ffffffdd','#b6d8ef');label('放大观察：已携带的载荷',400,290,18,'#2a5279');rr(163,310,474,39,13,'#dceaf8','#7da4c9');for(let i=0;i<6;i++){let x=185+((i*79+p*79)%438);token(x,330,.9)}arrow(320,364,160,0,'#357fbe');label('自动输送的概念示意（不是投放装置）',400,399,14,'#3b638a');line([[v.x-52,v.y+24],[v.x-52,269]],'#eeb452',3,[5,6])}
+ if(phase===4){rr(37,243,260,67,14,'#fffdf2dd','#e2cf99');label('重力使载荷向下运动',167,264,16,'#765a29');label('仅展示惰性训练载荷',167,287,14,'#8e7648');}
+ rr(21,17,153,32,12,'#ffffffd8');label(D[phase].title,97,33,17,'#294f76',900);
+ rr(27,461,746,8,4,'#eef5fb');rr(27,461,Math.max(2,746*(phase+p)/5),8,4,'#2d7ec6')
+}
+function speak(){if(!('speechSynthesis'in window)||!('SpeechSynthesisUtterance'in window))return;try{speechSynthesis.cancel();speech=new SpeechSynthesisUtterance(D[phase].say);speech.lang='zh-CN';speech.rate=.88;let v=speechSynthesis.getVoices().find(x=>/^zh[-_]CN/i.test(x.lang))||speechSynthesis.getVoices().find(x=>/^zh/i.test(x.lang));if(v)speech.voice=v;speechSynthesis.speak(speech)}catch{}}
+function update(){let d=D[phase];$('icon').textContent=d.icon;$('title').textContent=d.title;$('desc').textContent=d.desc;$('play').textContent=playing?'Ⅱ 暂停动画':phase===4&&p>=1?'▶ 再看一次':'▶ 播放动画';$('play').setAttribute('aria-pressed',String(playing));document.querySelectorAll('.step').forEach((e,i)=>e.setAttribute('aria-pressed',String(i===phase)));dirty=true}
+function choose(i){phase=i;p=0;playing=true;single=true;dirty=true;update();speak()}
+$('play').addEventListener('click',()=>{if(playing){playing=false;}else{if(p>=1){if(phase===4){phase=0;p=0;nowWorld=0}else{phase++;p=0}}playing=true;single=false;}update()});
+$('next').addEventListener('click',()=>{choose((phase+1)%D.length)});
+document.querySelectorAll('.step').forEach((e,i)=>e.addEventListener('click',()=>choose(i)));
+$('voice').addEventListener('click',speak);$('reset').addEventListener('click',()=>{phase=0;p=0;nowWorld=0;playing=false;single=false;update();if('speechSynthesis'in window)speechSynthesis.cancel()});
+function resize(){let r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);c.width=Math.max(1,Math.round(r.width*d));c.height=Math.max(1,Math.round(r.height*d));g.setTransform(c.width/W,0,0,c.height/H,0,0);dirty=true;draw()}
+function tick(now){let dt=clamp((now-last)/1000,0,.05);last=now;if(playing){nowWorld+=dt;p+=dt/D[phase].sec;if(p>=1){if(single||phase===4){p=1;playing=false}else{p=0;phase++;}update()}dirty=true}if(dirty){draw();dirty=false}requestAnimationFrame(tick)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){playing=false;update();if('speechSynthesis'in window)speechSynthesis.cancel()}});
-document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});['gesturestart','gesturechange'].forEach(k=>document.addEventListener(k,e=>e.preventDefault(),{passive:false}));let lt=0;document.addEventListener('touchend',e=>{let n=Date.now();if(e.target===canvas&&n-lt<300&&e.cancelable)e.preventDefault();lt=n},{passive:false});
+document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});['gesturestart','gesturechange'].forEach(k=>document.addEventListener(k,e=>e.preventDefault(),{passive:false}));let lt=0;document.addEventListener('touchend',e=>{let n=Date.now();if(e.target===c&&n-lt<300&&e.cancelable)e.preventDefault();lt=n},{passive:false});
 if(!('speechSynthesis'in window)){$('voice').disabled=true;$('voice').textContent='语音不可用'}
-if('ResizeObserver'in window)new ResizeObserver(resize).observe(canvas);else window.addEventListener('resize',resize);
-resize();update();requestAnimationFrame(tick);
+if('ResizeObserver'in window)new ResizeObserver(resize).observe(c);else window.addEventListener('resize',resize);resize();update();requestAnimationFrame(tick);
 })();
 </script></body></html>
